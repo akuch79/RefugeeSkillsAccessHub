@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RefugeeSkills-AccessHub</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--navy:#102A43;--teal:#123F3A;--em:#15966B;--mint:#E9F7F0;--bg:#FAF6EE;--grey:#F3EDE1;--hero-bg:#FAF6EE;--hero-tx:#102A43;--hero-mu:#4a5b6b;--hero-line:#d9e1e8;--hero-btn:#102A43;--ind:#635BDB;--tx:#16222e;--mu:#4a5b6b;--line:#d9e1e8;--card:#fff;--demo:#fff4d6;--demotx:#6b4a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1822;--grey:#102232;--head:#ffffff;--mark:#17875E;--hero-bg:#123F3A;--hero-tx:#fff;--hero-mu:#cfe6dd;--hero-line:#5f8c80;--hero-btn:#fff;--tx:#e8eff5;--mu:#a9b9c7;--line:#27394a;--card:#132434;--mint:#123F3A;--demo:#3a2f10;--demotx:#ffd98a;--navy:#0a1620}}
+:root[data-theme="dark"]{--bg:#0c1822;--grey:#102232;--head:#ffffff;--mark:#17875E;--hero-bg:#123F3A;--hero-tx:#fff;--hero-mu:#cfe6dd;--hero-line:#5f8c80;--hero-btn:#fff;--tx:#e8eff5;--mu:#a9b9c7;--line:#27394a;--card:#132434;--mint:#123F3A;--demo:#3a2f10;--demotx:#ffd98a;--navy:#0a1620}
+html{scroll-padding-top:calc(110px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0 0 .5em;color:var(--tx)}
+h1{font-size:clamp(2rem,5vw,3.4rem)}h2{font-size:clamp(1.5rem,3vw,2.1rem)}h3{font-size:1.15rem}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--ind)}
+:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:#fff}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30}
+.bar{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap;padding-top:6px}
+header .wrap{max-width:1240px}header .btn{padding:8px 16px}
+.logo{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;color:#fff;text-decoration:none;margin-inline-end:auto}
+nav{order:3;flex:0 0 100%;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:2px;overflow-x:auto;border-top:1px solid rgba(255,255,255,.16);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;color:#dbe7f0;text-decoration:none;padding:12px 12px;font-size:.88rem;font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav a:hover{color:#fff;background:rgba(255,255,255,.07)}nav a[aria-current]{color:#fff;border-bottom-color:var(--em)}
+select,input,button,textarea{font:inherit}
+select,input,textarea{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
+header select{width:auto;padding:6px 8px}
+.btn{display:inline-block;background:var(--em);color:#fff;border:0;border-radius:8px;padding:11px 18px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(.92)}.btn[disabled]{opacity:.55;cursor:not-allowed;filter:none}.btn.alt{background:transparent;color:var(--tx);border:1.5px solid var(--line)}
+.authbox{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.authbox .who{color:#dbe7f0;font-size:.9rem}
+header .btn.alt{color:#fff;border-color:rgba(255,255,255,.45)}header .btn.alt:hover{background:rgba(255,255,255,.1)}
+.hero{background:var(--hero-bg);color:var(--hero-tx);padding:64px 0 56px}
+.hero h1{color:var(--hero-tx);max-width:16ch}.hero p{color:var(--hero-mu);font-size:1.1rem}
+.hero .btn.alt{color:var(--hero-btn);border-color:var(--hero-line)}
+#heroNet line{stroke:var(--hero-line)}#heroNet text{fill:var(--hero-mu)}#heroStats strong{color:var(--hero-tx)}#heroStats span{color:var(--hero-mu)!important}
+.hero-grid{display:grid;gap:32px;grid-template-columns:1.2fr 1fr;align-items:center}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+section.s{padding:56px 0}section.s.g{background:var(--grey)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card.m{background:var(--mint)}
+.demo{display:inline-block;background:var(--demo);color:var(--demotx);border-radius:999px;font-size:.78rem;font-weight:600;padding:2px 10px}
+.badge{display:inline-block;border-radius:999px;font-size:.8rem;font-weight:600;padding:2px 10px;background:var(--grey);border:1px solid var(--line)}
+.badge.ok{background:var(--mint);color:var(--em);border-color:var(--em)}
+.note{border-inline-start:4px solid var(--ind);background:var(--grey);padding:12px 16px;border-radius:6px;margin:16px 0}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:st;padding:0;list-style:none}
+.flow li{counter-increment:st;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;position:relative}
+.flow li::before{content:counter(st);display:block;font-weight:700;color:var(--em);font-family:Georgia,serif;font-size:1.4rem}
+.split{display:grid;gap:20px;grid-template-columns:260px 1fr}
+@media(max-width:780px){.split{grid-template-columns:1fr}}
+.clist{max-height:420px;overflow:auto;display:grid;gap:6px;margin-top:10px}
+.clist button{text-align:start;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}
+.clist button[aria-pressed="true"]{border-color:var(--em);background:var(--mint)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}dt{color:var(--mu)}dd{margin:0}
+label{display:block;font-weight:600;margin:12px 0 4px}
+.err{color:#b3261e;font-size:.9rem;min-height:1.2em}
+@media(prefers-color-scheme:dark){.err{color:#ffb4ab}}
+.bars{display:grid;gap:8px}.bar-r{display:grid;grid-template-columns:130px 1fr 50px;gap:10px;align-items:center;font-size:.92rem}
+.track{background:var(--grey);border-radius:6px;height:16px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;background:var(--em)}
+footer{background:var(--navy);color:#b9c9d6;padding:36px 0;font-size:.9rem}footer a{color:#dbe7f0}
+.view{display:none}.view.on{display:block}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px;z-index:50}
+@media(prefers-reduced-motion:no-preference){.hero h1{animation:rise .7s ease both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
+
+/* ---- Look & feel matched to the reference site ---- */
+:root{--brand:#17875E;--ink:#0b2a2c;--amber:#F2B04A;--head:#0b2a2c;--mark:#0b2a2c}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,"Times New Roman",serif}
+header{background:var(--bg);color:var(--tx);border-top:9px solid #2b3445;border-bottom:1px solid var(--line)}
+body::before{background:#2b3445}
+.bar{flex-wrap:nowrap;gap:16px;min-height:84px;padding-top:0}
+.logo{color:var(--head);font-size:1.6rem;display:flex;align-items:center;gap:12px;margin-inline-end:0;white-space:nowrap;letter-spacing:-.01em}
+.logo em{font-style:normal;color:var(--brand)}@media(prefers-color-scheme:dark){.logo em{color:#4fd1a0}}
+.logo .mark{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--mark);color:#fff;font-size:1.7rem}
+nav{order:0;flex:1 1 auto;flex-basis:auto;justify-content:center;gap:6px;border:0;overflow:visible}
+nav a{color:var(--mu);font-size:1.05rem;padding:10px 18px;border-radius:999px;border-bottom:0;margin:0}
+nav a:hover{background:var(--mint);color:#0b2a2c}
+nav a[aria-current]{background:#D7F0E3;color:var(--ink);border-bottom:0}
+.authbox{gap:18px;flex-wrap:nowrap;white-space:nowrap}.authbox .who{color:var(--mu)}
+.lnk{color:var(--head);text-decoration:none;font-weight:500;font-size:1.05rem}.lnk:hover{text-decoration:underline}
+.btn.cta{background:var(--brand);border-radius:999px;padding:14px 30px;font-size:1.05rem;box-shadow:0 8px 20px rgba(23,135,94,.25)}
+header .btn.alt{color:var(--head);border-color:var(--line);border-radius:999px}header .btn.alt:hover{background:var(--mint)}
+header .btn{padding:12px 22px}
+header select{border-radius:999px}
+header .wrap,.hero .wrap{max-width:1500px}
+.bar>*{min-width:0}.bar nav{flex-shrink:1}
+@media(max-width:1450px){.bar{gap:10px}nav a{padding:9px 12px;font-size:1rem}.logo{font-size:1.35rem}.logo .mark{width:46px;height:46px;font-size:1.4rem}.btn.cta{padding:12px 20px}header .btn{padding:10px 16px}.authbox{gap:10px}}
+@media(max-width:1000px){.bar{flex-wrap:wrap;min-height:0;padding-top:10px;padding-bottom:10px}nav{flex:0 0 100%;order:3;justify-content:flex-start;overflow-x:auto}.logo{font-size:1.25rem}.logo .mark{width:42px;height:42px;font-size:1.3rem}}
+.hero{padding:72px 0 64px}
+.hero-grid{grid-template-columns:1.15fr 1fr;align-items:start;gap:48px}
+.pill{display:inline-block;background:#D7F0E3;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.95rem;margin-bottom:28px}
+.hero h1{font-size:clamp(2.6rem,6.2vw,5.2rem);line-height:1.02;letter-spacing:-.02em;max-width:none;color:var(--head)}
+.hero h1 .acc{color:var(--brand)}@media(prefers-color-scheme:dark){.hero h1 .acc{color:#4fd1a0}}
+.hero p{font-size:1.3rem;line-height:1.6;max-width:36ch;color:var(--mu)}
+.paths{display:grid;gap:24px}
+.path{border-radius:32px;padding:34px 36px}
+.path .eyebrow{margin:0 0 14px;text-transform:uppercase;font-weight:600;letter-spacing:.03em;font-size:1.05rem}
+.path h2{font-size:clamp(1.5rem,2.4vw,2.1rem);margin:0 0 28px;line-height:1.2}
+.path .row{display:flex;gap:12px;flex-wrap:wrap}
+.path .btn{border-radius:999px;padding:16px 30px;font-size:1.1rem}
+.seek{background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(16,42,67,.07)}
+.seek .eyebrow{color:var(--brand)}.seek h2{color:var(--ink)}
+.seek .btn.alt{border:1.5px solid var(--ink);color:var(--ink)}
+.hire{background:linear-gradient(160deg,#033B36 0%,#022723 100%);color:#fff}
+.hire .eyebrow{color:var(--amber)}.hire h2{color:#fff}
+.btn.amber{background:var(--amber);color:#1c2b1f}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}.path{padding:26px}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#17875E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RefugeeSkills">
+<script>/* Storage fallback: previews, embedded viewers and strict privacy modes block sessionStorage/localStorage,
+   which made login crash before reaching the dashboard. If storage is blocked, keep the session in memory instead. */
+["sessionStorage","localStorage"].forEach(function(n){
+ var ok=true;try{var s=window[n];s.setItem("rsg-t","1");s.removeItem("rsg-t")}catch(e){ok=false}
+ if(ok)return;
+ var mem={};
+ try{Object.defineProperty(window,n,{configurable:true,value:{
+  getItem:function(k){return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},
+  setItem:function(k,v){mem[k]=String(v)},
+  removeItem:function(k){delete mem[k]},
+  clear:function(){mem={}},
+  key:function(i){return Object.keys(mem)[i]||null},
+  get length(){return Object.keys(mem).length}}})}catch(e){}
+});
+/* ===== Supabase connection =====
+   Paste your project's values here (Supabase > Project Settings > API). The anon key is meant to be public.
+   Leave both empty to use the Node server (server.js) or browser-only demo mode instead. */
+window.RSG_SUPABASE = { url: "", anonKey: "" };
+/* Keys saved with the on-page setup (open index.html?setup) are used when the line above is left empty. */
+(function(){
+ var c=window.RSG_SUPABASE;if(c&&c.url&&c.anonKey)return;
+ try{var s=JSON.parse(localStorage.getItem("rsg-supabase")||"null");if(s&&s.url&&s.anonKey)window.RSG_SUPABASE={url:s.url,anonKey:s.anonKey}}catch(e){}
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="#home"><span class="mark" aria-hidden="true">R</span><span>RefugeeSkills <em>Global</em></span></a>
+<nav aria-label="Main">
+<a href="#home">Home</a>
+<a href="#jobs">Find jobs</a>
+<a href="#employers">For employers</a>
+<a href="#about">About</a>
+</nav>
+<label for="lang" class="skip">Language</label>
+<select id="lang" aria-label="Language">
+<option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option><option value="es">Español</option><option value="pt">Português</option><option value="sw">Kiswahili</option><option value="din">Thuɔŋjäŋ (Dinka)</option><option value="nus">Naath (Nuer)</option><option value="am">አማርኛ</option><option value="so">Soomaali</option><option value="ha">Hausa</option><option value="zu">isiZulu</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="ur">اردو</option><option value="fa">فارسی</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="id">Bahasa Indonesia</option><option value="de">Deutsch</option><option value="it">Italiano</option>
+</select>
+<div id="authBox" class="authbox"><a class="lnk" href="#login">Log in</a><a class="btn cta" href="#signup">Create account</a></div>
+</div></header>
+
+<main id="main"><div class="wrap"><div class="note" id="langnote" role="status" hidden></div><div class="note" id="notif" role="status" hidden></div></div>
+<div class="view" id="v-home">
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<span class="pill">SDG 8 · 10 · 16</span>
+<h1 data-i="h1">Your skills have value. Your future should have access.</h1>
+<p data-i="sub">Connecting skilled refugees and displaced professionals to legal work pathways, responsible employers and financial opportunities across borders.</p>
+</div>
+<div class="paths">
+<div class="path seek"><p class="eyebrow">I’m looking for work</p><h2>Find a job and track every application.</h2><div class="row"><a class="btn cta" href="#jobs">Browse jobs</a><a class="btn alt" href="#signup">Create profile</a></div></div>
+<div class="path hire"><p class="eyebrow">I’m hiring</p><h2>Post a vacancy and review applicants in one place.</h2><div class="row"><a class="btn amber" href="#recruit">Post a job</a><a class="btn ghost" href="#steps">How it works</a></div></div>
+</div>
+</div></section>
+
+<section class="s g"><div class="wrap">
+<h2>Live on the platform</h2>
+<svg id="heroNet" viewBox="0 0 400 260" role="img" aria-label="Network of countries with live job postings" style="width:100%;max-width:560px;height:auto"></svg>
+<div id="heroStats" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px;max-width:560px"></div>
+</div></section>
+
+<section class="s"><div class="wrap">
+<h2 data-i="bar_h">The barriers we address</h2>
+<div class="grid">
+<div class="card"><h3 data-i="b1h">Legal access</h3><p data-i="b1p">Work rights differ by country and by status. We point people to official sources and qualified legal partners, never guess eligibility.</p></div>
+<div class="card"><h3 data-i="b2h">Financial inclusion</h3><p data-i="b2p">Banks and payment providers accept different documents. We list only what a provider has verified.</p></div>
+<div class="card"><h3 data-i="b3h">Employer compliance</h3><p data-i="b3p">Employers need clear checklists covering both where they are registered and where the work is performed.</p></div>
+</div></div></section>
+
+<section class="s g" id="steps"><div class="wrap">
+<h2 data-i="how_h">How it works</h2>
+<ol class="flow">
+<li><strong data-i="f1">Build a profile</strong><br><span data-i="f1d">You choose what employers see.</span></li>
+<li><strong data-i="f2">Check readiness</strong><br><span data-i="f2d">An administrative checklist, not a legal decision.</span></li>
+<li><strong data-i="f3">Get support</strong><br><span data-i="f3d">Referral to verified legal aid.</span></li>
+<li><strong data-i="f4">Find work</strong><br><span data-i="f4d">Jobs show location and work-authorization terms.</span></li>
+<li><strong data-i="f5">Get paid</strong><br><span data-i="f5d">Explore verified financial providers.</span></li>
+</ol>
+<div class="grid" style="margin-top:20px">
+<div class="card m"><h3 data-i="sdgh">SDG 8, 10 and 16</h3><p data-i="sdgp">Decent work, reduced inequalities, and access to justice and strong institutions.</p></div>
+<div class="card"><h3 data-i="trh">Consent first</h3><p data-i="trp">Documents stay private. Sharing needs your consent, and every access is logged.</p></div>
+</div></div></section>
+</div>
+
+<div class="view" id="v-jobs"><section class="s"><div class="wrap">
+<h2>Find jobs</h2>
+<p>Open to job seekers of every background. Listings come from companies, community-based organizations (CBOs), NGOs and other organizations.</p>
+<div class="note">Listings marked <span class="demo">DEMO DATA</span> are fictional. Always confirm your right to work in the job’s country with the official government source and the employer before accepting any role. This page does not decide whether you may work.</div>
+<p id="jcount" aria-live="polite" style="margin-top:14px"></p>
+<div class="grid" id="joblist"></div>
+<div class="card" id="applycard" hidden style="margin-top:20px"><h3 id="aht">Apply</h3>
+<p style="color:var(--mu);margin:0 0 10px">You do not need an account to apply. Attach your CV and you will get a reference number to follow your result.</p>
+<form id="af" novalidate>
+<div class="note"><strong>Requirements for this job:</strong> <span id="areq"></span></div>
+<p style="color:var(--mu);font-size:.9rem">Fields marked * are required. Do not enter passport, identity or refugee ID numbers here. Share them only if the organization asks later and you agree.</p>
+<div class="grid">
+<div><label for="an">Full name *</label><input id="an" autocomplete="name"></div>
+<div><label for="ae">Email *</label><input id="ae" type="email" autocomplete="email"></div>
+<div><label for="aph">Phone or WhatsApp</label><input id="aph" type="tel" autocomplete="tel"></div>
+<div><label for="arc">Current country of residence *</label><select id="arc"></select></div>
+<div><label for="ati">Professional title *</label><input id="ati"></div>
+<div><label for="aye">Years of experience *</label><select id="aye"><option value="">—</option><option>Less than 1</option><option>1 to 3</option><option>3 to 5</option><option>5 to 10</option><option>More than 10</option></select></div>
+<div><label for="aed">Highest education *</label><select id="aed"><option value="">—</option><option>No formal education</option><option>Secondary school</option><option>Vocational or diploma</option><option>Bachelor’s degree</option><option>Master’s degree</option><option>Doctorate</option></select></div>
+<div><label for="aav">Available to start from *</label><input id="aav" type="date"></div>
+</div>
+<label for="ask">Key skills *</label><textarea id="ask" rows="2" placeholder="Separate with commas"></textarea>
+<label for="ala">Languages and level *</label><input id="ala" placeholder="For example: Arabic (native), English (fluent)">
+<label for="ace">Certificates and licences (proof of your training or permission to work)</label><p style="margin:0 0 6px;color:var(--mu);font-size:.88rem">List any papers that show you are trained or allowed to do this work, such as a nursing licence, driving licence, first-aid certificate or professional membership. Write “None” if you have none. The employer may ask you to upload them later.</p><input id="ace" placeholder="Example: Nursing licence, First Aid certificate">
+<label for="awa">Do you have permission to work in this job’s country? *</label><select id="awa"><option value="">—</option><option>Yes</option><option>No</option><option>Application in progress</option><option>Not sure</option><option>Prefer not to say</option></select>
+<fieldset style="border:1px solid var(--line);border-radius:8px;margin-top:14px"><legend>Documents I can provide if asked</legend>
+<label style="font-weight:400;display:inline-block;margin-inline-end:14px"><input type="checkbox" name="ad" value="CV" style="width:auto"> CV</label><label style="font-weight:400;display:inline-block;margin-inline-end:14px"><input type="checkbox" name="ad" value="Education certificates" style="width:auto"> Education certificates</label><label style="font-weight:400;display:inline-block;margin-inline-end:14px"><input type="checkbox" name="ad" value="Professional certificates" style="width:auto"> Professional certificates</label><label style="font-weight:400;display:inline-block;margin-inline-end:14px"><input type="checkbox" name="ad" value="Proof of right to work" style="width:auto"> Proof of right to work</label><label style="font-weight:400;display:inline-block"><input type="checkbox" name="ad" value="References" style="width:auto"> References</label></fieldset>
+<label for="apo">Portfolio or LinkedIn link</label><input id="apo" type="url" placeholder="https://">
+<label for="arf">References (name and contact)</label><textarea id="arf" rows="2"></textarea>
+<label for="acv">CV (PDF or Word, up to 5 MB) *</label><input id="acv" type="file" accept=".pdf,.doc,.docx,application/pdf">
+<label for="ach">How should the employer contact you about your result?</label><select id="ach"><option value="email">Email</option><option value="sms">SMS (needs a phone number above)</option><option value="both">Email and SMS</option></select>
+<label for="am2">Cover letter *</label><textarea id="am2" rows="5"></textarea>
+<div id="asqw" hidden><label for="asq" id="asql"></label><textarea id="asq" rows="3"></textarea></div>
+<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start"><input id="adc" type="checkbox" style="width:auto;margin-top:6px"><span>I confirm the information in this application is accurate.</span></label>
+<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start"><input id="ac" type="checkbox" style="width:auto;margin-top:6px"><span>I consent to sharing these details with this organization for this application.</span></label>
+<p class="err" id="aerr" role="alert"></p>
+<div class="row"><button class="btn" type="submit">Send application</button><button class="btn alt" type="button" id="acancel">Cancel</button></div>
+</form></div>
+</div></section></div>
+
+<div class="view" id="v-recruit"><section class="s"><div class="wrap"><h2>Employer Dashboard</h2><p>Post vacancies, review applicants and manage recruitment activity from one place.</p>
+<h2>Recruit</h2>
+<p>Any organization can advertise a role: companies, CBOs, NGOs, social enterprises, training institutions and public bodies.</p>
+<div class="note" id="rnote" role="status"></div>
+<div class="card"><h3>Post a job</h3>
+<form id="pf" novalidate><div class="grid">
+<div><label for="po">Organization name</label><input id="po"></div>
+<div><label for="pt">Organization type</label><select id="pt"><option value="">—</option><option>Company</option><option>CBO</option><option>NGO</option><option>Social enterprise</option><option>Training institution</option><option>Public institution</option><option>Other</option></select></div>
+<div><label for="pti">Job title</label><input id="pti"></div>
+<div><label for="pc">Country where work is performed</label><select id="pc"></select></div>
+<div><label for="pm">Work mode</label><select id="pm"><option>On-site</option><option>Hybrid</option><option>Remote</option></select></div>
+<div><label for="pk">Contract type</label><select id="pk"><option>Permanent</option><option>Fixed-term</option><option>Part-time</option><option>Freelance</option><option>Independent contractor</option></select></div>
+<div><label for="ppt">Pay type</label><select id="ppt"><option value="fixed">Fixed amount</option><option value="range">Salary range</option><option value="neg">Negotiable / to be discussed</option></select></div>
+<div><label for="ppr">Pay period</label><select id="ppr"><option value="hour">Per hour</option><option value="day">Per day</option><option value="week">Per week</option><option value="month" selected>Per month</option><option value="year">Per year</option><option value="project">Per project</option></select></div>
+<div id="pamw"><label for="pam" id="pamL">Pay amount</label><input id="pam" type="number" min="0" step="0.01"></div>
+<div id="pamxw" style="display:none"><label for="pamx">Maximum pay</label><input id="pamx" type="number" min="0" step="0.01"></div>
+<div id="pcuw"><label for="pcu">Currency</label><select id="pcu"></select></div>
+<div><label for="pds">Applications open on</label><input id="pds" type="date"></div>
+<div><label for="pde">Applications close on (expiry)</label><input id="pde" type="date"></div>
+</div>
+<label for="pd">Description and genuine requirements</label><textarea id="pd" rows="4"></textarea>
+<label for="pq">Required qualifications and documents</label><textarea id="pq" rows="3" placeholder="For example: nursing licence, 2 years experience, English"></textarea>
+<label for="psq">Screening question for applicants (optional)</label><input id="psq">
+<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start"><input id="pcf" type="checkbox" style="width:auto;margin-top:6px"><span>I am authorized to advertise this role, and it does not discriminate unlawfully.</span></label>
+<p class="err" id="perr" role="alert"></p>
+<button class="btn" type="submit">Publish job</button></form></div>
+<h3 id="apph" style="margin-top:32px">Applications to your jobs</h3>
+<div id="applist" class="grid"></div>
+
+</div></section></div>
+
+<div class="view" id="v-about"><section class="s"><div class="wrap">
+<h2>About RefugeeSkills Global</h2>
+<p>Talent has no borders, but work rules, documents and banking access do. RefugeeSkills Global helps skilled refugees and displaced professionals understand their options, find responsible employers and reach financial services.</p>
+<div class="grid">
+<div class="card"><h3>Mission</h3><p>Reduce legal, regulatory and financial barriers to decent work, while respecting national laws and individual rights.</p></div>
+<div class="card"><h3>Values</h3><p>Legal accuracy, consent, privacy, transparency and equal opportunity.</p></div>
+<div class="card"><h3>International approach</h3><p>Nothing is hardcoded to one country. Each country’s information is configurable and appears only after verification.</p></div>
+<div class="card m"><h3>SDG commitments</h3><p>SDG 8 decent work, SDG 10 reduced inequalities, SDG 16 access to justice and strong institutions.</p></div>
+</div>
+<div class="note">We do not give legal advice, decide immigration status, or sell user data.</div>
+</div></section></div>
+
+<div class="view" id="v-how"><section class="s"><div class="wrap">
+<h2>How it works</h2>
+<div class="grid">
+<div class="card"><h3>Refugees and displaced professionals</h3><p>Build a profile, check document readiness, request legal support, apply for jobs and explore verified financial providers.</p></div>
+<div class="card"><h3>Employers</h3><p>Register, get verified, post jobs with location and work-authorization terms, and follow a compliance checklist.</p></div>
+<div class="card"><h3>Legal partners</h3><p>Receive consented cases, review shared documents and record outcomes.</p></div>
+<div class="card"><h3>Financial institutions</h3><p>Publish verified services, currencies and documentation requirements.</p></div>
+<div class="card"><h3>Humanitarian organizations</h3><p>Refer people to verified support and track aggregated outcomes.</p></div>
+</div>
+<p style="margin-top:20px"><a class="btn" href="#signup">Get started</a></p>
+</div></section></div>
+
+<div class="view" id="v-financial"><section class="s"><div class="wrap">
+<h2>Financial access</h2>
+<p>Providers accept different documents in different countries. We list a provider’s requirements only after they are verified with an official source and date.</p>
+<div class="grid">
+<div class="card"><h3>Bank accounts</h3></div><div class="card"><h3>Mobile money</h3></div><div class="card"><h3>Electronic money services</h3></div><div class="card"><h3>Payment gateways</h3></div><div class="card"><h3>International remittance</h3></div><div class="card"><h3>Freelance payment services</h3></div>
+</div>
+<div class="note">No providers are verified yet, so none are listed. We never claim a provider accepts refugees, and we do not guarantee account opening. This platform does not process payments.</div>
+<p><a class="btn alt" href="#countries">Check a country’s status</a></p>
+</div></section></div>
+
+<div class="view" id="v-employers"><section class="s"><div class="wrap">
+<h2>Employers</h2>
+<p>Hire across borders responsibly. Compliance depends on both where your organization is registered and where the work is performed. For remote work, your own country does not alone decide which law applies.</p>
+<div class="grid">
+<div class="card"><h3>Post opportunities</h3><p>State work location, remote or on-site, contract type, pay and currency.</p></div>
+<div class="card"><h3>Find talent by skills</h3><p>Search by professional skills. Refugee status is never a search filter.</p></div>
+<div class="card"><h3>Hiring compliance</h3><p>Checklists for work-authorization checks, contracts, payroll, data protection and fair recruitment.</p></div>
+</div>
+<p style="margin-top:20px"><a class="btn" href="#recruit">Post a job</a> <a class="btn alt" href="#jobs">Browse jobs</a></p>
+</div></section></div>
+
+<div class="view" id="v-partners"><section class="s"><div class="wrap">
+<h2>Partners</h2>
+<p>Partners are listed as verified only after review.</p>
+<div class="grid">
+<div class="card"><h3>Legal aid organizations</h3></div><div class="card"><h3>Humanitarian agencies</h3></div><div class="card"><h3>Banks and payment providers</h3></div><div class="card"><h3>Employers</h3></div><div class="card"><h3>Training institutions</h3></div><div class="card"><h3>Government institutions</h3></div>
+</div>
+<div class="note">No partners are verified yet. Organizations can apply to join, and a country administrator reviews each application.</div>
+<p><a class="btn" href="#join">Become a partner</a></p>
+</div></section></div>
+
+<div class="view" id="v-resources"><section class="s"><div class="wrap">
+<h2>Resources</h2>
+<div class="grid">
+<div class="card"><h3>Legal guides</h3><span class="badge">Coming soon</span></div>
+<div class="card"><h3>Employment guides</h3><span class="badge">Coming soon</span></div>
+<div class="card"><h3>Banking guides</h3><span class="badge">Coming soon</span></div>
+<div class="card"><h3>Financial literacy</h3><span class="badge">Coming soon</span></div>
+<div class="card"><h3>Contract templates</h3><span class="badge">Coming soon</span></div>
+<div class="card"><h3>Employer compliance guides</h3><span class="badge">Coming soon</span></div>
+</div>
+<div class="note">Guides will be published in several languages after legal review.</div>
+</div></section></div>
+
+<div class="view" id="v-countries"><section class="s"><div class="wrap">
+<h2 data-i="ce_h">Legal access: country explorer</h2>
+<div class="note" data-i="ce_note">Every country is shown as “not yet verified” until a named reviewer adds official sources. This page never states legal rules. All entries below are DEMO DATA.</div>
+<div class="split">
+<div><label for="q" data-i="search">Search countries</label><input id="q" type="search" autocomplete="off"><div class="clist" id="clist" role="list"></div></div>
+<div class="card" id="cdetail" aria-live="polite"></div>
+</div>
+<h3 style="margin-top:36px" data-i="fmt_h">Currency and time-zone formatting</h3>
+<div class="card"><div class="grid">
+<div><label for="amt" data-i="amount">Amount</label><input id="amt" type="number" value="1250.5" step="0.01"></div>
+<div><label for="cur" data-i="currency">Currency</label><select id="cur"></select></div>
+<div><label for="tz" data-i="tz">Your time zone</label><select id="tz"></select></div>
+</div><p id="fmtout" style="margin-top:14px" aria-live="polite"></p>
+<p class="err" style="color:var(--mu)" data-i="fmt_note">Different currencies are never added together without a documented exchange-rate source and timestamp. Times are stored in UTC.</p></div>
+</div></section></div>
+
+<div class="view" id="v-impact"><section class="s"><div class="wrap">
+<h2 data-i="im_h">Global impact</h2>
+<p id="imn" style="color:var(--mu)"></p>
+<div class="grid" id="kpis"></div>
+<h3 style="margin-top:28px">Job postings by region</h3>
+<div class="bars card" id="bars"></div>
+</div></section></div>
+
+<div class="view" id="v-join"><section class="s"><div class="wrap" style="max-width:640px">
+<h2 data-i="j_h">Get started</h2>
+<div class="note" id="jnote" role="status"></div>
+<form id="jf" novalidate>
+<label for="jn" data-i="j_name">Full name</label><input id="jn" autocomplete="name">
+<label for="je" data-i="j_email">Email</label><input id="je" type="email" autocomplete="email">
+<label for="jr" data-i="j_role">I am joining as</label>
+<select id="jr"><option value="">—</option><option>Refugee or displaced professional</option><option>Employer</option><option>Legal aid partner</option><option>Financial institution</option><option>Humanitarian or NGO partner</option></select>
+<label for="jc" data-i="j_ctry">Current country of residence</label><select id="jc"></select>
+<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start"><input id="jk" type="checkbox" style="width:auto;margin-top:6px"><span data-i="j_consent">I consent to processing of my data as described in the privacy notice. I can withdraw consent at any time.</span></label>
+<p class="err" id="jerr" role="alert"></p>
+<button class="btn" type="submit" data-i="j_btn">Check my details</button>
+<p style="margin-top:12px;color:var(--mu);font-size:.9rem" data-i="j_adm">Administrator accounts are created by invitation only.</p>
+</form></div></section></div>
+
+<div class="view" id="v-applicant"><section class="s"><div class="wrap">
+<h2>Job Seeker Dashboard</h2>
+<p>Track the jobs you have applied for and check the latest status from each organization.</p>
+<div class="card">
+<h3>My applications</h3>
+<div id="mylist" class="grid"></div>
+</div>
+<p style="margin-top:20px"><a class="btn" href="#jobs">Find jobs</a> <button class="btn alt" type="button" onclick="rsgLogout()">Log out</button></p>
+</div></section></div>
+
+<div class="view" id="v-account"><section class="s"><div class="wrap" style="max-width:760px">
+<h2>Login / Create Account</h2>
+<p>Choose the account action you need. After successful login or registration, you will be sent to the correct dashboard for your role.</p>
+<div class="grid">
+<div class="card"><h3>Already have an account?</h3><p>Sign in to manage your job search or recruitment activity.</p><a class="btn" href="#login">Login</a></div>
+<div class="card"><h3>New to RefugeeSkills Global?</h3><p>Create an employer account to post vacancies. Job seekers can apply without an account.</p><a class="btn" href="#signup">Create account</a></div>
+</div>
+</div></section></div>
+
+<div class="view" id="v-signup"><section class="s"><div class="wrap" style="max-width:640px">
+<h2>Create your account</h2>
+<p>Choose how you will use RefugeeSkills Global. Employers, companies, CBOs, NGOs and other organizations can post jobs and manage applicants. Job seekers do not need an account: they can apply to any vacancy directly from Find jobs.</p>
+<div class="card">
+<form id="signupForm" novalidate>
+<label for="suRole">I am joining as</label>
+<select id="suRole" required><option value="employer" selected>Employer / Recruiter</option></select>
+<label for="suName">Your full name</label><input id="suName" autocomplete="name">
+<label for="suEmail">Email</label><input id="suEmail" type="email" autocomplete="email">
+<label for="suPass">Password (at least 8 characters)</label><input id="suPass" type="password" autocomplete="new-password" minlength="8">
+<div id="orgBox" style="display:none">
+<h3 style="margin:16px 0 4px">Organization details</h3>
+<p style="margin-bottom:6px">Employers, organizations, CBOs, companies and others must provide these details so job seekers can trust your listings.</p>
+<label for="orgName">Organization name</label><input id="orgName" autocomplete="organization">
+<label for="orgType">Organization type</label><select id="orgType"><option value="">Choose type</option><option>Company</option><option>CBO</option><option>NGO</option><option>Social enterprise</option><option>Training institution</option><option>Public institution</option><option>Other</option></select>
+<div id="orgOtherW" style="display:none"><label for="orgOther">Please specify your organization type</label><input id="orgOther"></div>
+<label for="orgReg">Registration or license number</label><input id="orgReg">
+<label for="orgRC">Country of registration</label><select id="orgRC"></select>
+<label for="orgAddr">Physical address</label><input id="orgAddr" autocomplete="street-address">
+<label for="orgPhone">Organization phone number</label><input id="orgPhone" type="tel" autocomplete="tel">
+<label for="orgWeb">Website or social media page (optional)</label><input id="orgWeb" type="url" placeholder="https://">
+<label for="orgPos">Your position in the organization</label><input id="orgPos" autocomplete="organization-title">
+<label for="orgAbout">What does your organization do? (optional)</label><textarea id="orgAbout" rows="2"></textarea>
+<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start"><input id="orgAuth" type="checkbox" style="width:auto;margin-top:6px"><span>I am authorized to represent this organization and the details above are accurate.</span></label>
+</div>
+<label for="suCountry">Country of residence</label><select id="suCountry" required></select>
+<label style="font-weight:400;display:flex;gap:8px;align-items:flex-start"><input id="suConsent" type="checkbox" style="width:auto;margin-top:6px" required><span>I agree to the platform's privacy and data-processing notice.</span></label>
+<p class="err" id="suError" role="alert"></p>
+<button class="btn" type="submit">Create account</button>
+</form>
+<p style="margin-top:14px">Already have an account? <a href="#login">Log in</a></p>
+</div></div></section></div>
+
+<div class="view" id="v-login"><section class="s"><div class="wrap" style="max-width:560px">
+<h2>Log in</h2>
+<div class="card">
+<form id="loginForm" novalidate>
+<label for="liEmail">Email</label><input id="liEmail" type="email" autocomplete="off" required>
+<label for="liPass">Password</label><input id="liPass" type="password" autocomplete="current-password" required>
+<p class="err" id="liError" role="alert"></p>
+<button class="btn" type="submit">Log in</button>
+</form>
+<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><p style="margin:0 0 8px;color:var(--mu);font-size:.9rem">Employers: sign in with the account you use for claude.ai (including a Google account, if that is how you sign in there).</p><button class="btn alt" type="button" id="liClaude">Employer sign-in with my claude.ai account</button><p class="err" id="liClaudeErr" role="alert"></p></div>
+<p style="margin-top:14px">New to RefugeeSkills Global? <a href="#signup">Create an account</a></p>
+</div></div></section></div>
+
+</main>
+
+<footer><div class="wrap">
+<p><strong>RefugeeSkills Global</strong> — <span data-i="tag">Talent has no borders. Opportunity should not either.</span></p>
+<p data-i="foot">Educational information only. This platform does not provide legal advice and does not decide immigration status, work permits or financial eligibility. Not affiliated with any government.</p>
+</div></footer>
+
+<script>var T={
+en:{},
+fr:{h1:"Vos compétences ont de la valeur. Votre avenir doit être accessible.",sub:"Mettre en relation réfugiés et professionnels déplacés qualifiés avec des voies de travail légales, des employeurs responsables et des opportunités financières.",n_home:"Accueil",n_how:"Fonctionnement",n_legal:"Accès juridique et financier",n_impact:"Impact mondial",n_join:"Commencer",cta1:"Créer mon profil",cta2:"Découvrir la plateforme",cta3:"Employeurs",bar_h:"Les obstacles que nous traitons",how_h:"Comment ça marche",ce_h:"Explorateur de pays",search:"Rechercher un pays",im_h:"Impact mondial",j_h:"Commencer",j_btn:"Vérifier mes informations",tag:"Le talent n’a pas de frontières. Les opportunités non plus."},
+ar:{h1:"مهاراتك لها قيمة. ومستقبلك يستحق فرصة الوصول.",sub:"نربط اللاجئين والمهنيين النازحين المهرة بمسارات عمل قانونية وأصحاب عمل مسؤولين وفرص مالية عبر الحدود.",n_home:"الرئيسية",n_how:"كيف يعمل",n_legal:"الوصول القانوني والمالي",n_impact:"الأثر العالمي",n_join:"ابدأ الآن",cta1:"أنشئ ملفك",cta2:"استكشف المنصة",cta3:"لأصحاب العمل",bar_h:"العقبات التي نعالجها",how_h:"كيف يعمل",ce_h:"مستكشف الدول",search:"ابحث عن دولة",im_h:"الأثر العالمي",j_h:"ابدأ الآن",j_btn:"تحقق من بياناتي",tag:"الموهبة بلا حدود. والفرص كذلك."},
+es:{h1:"Tus habilidades valen. Tu futuro debe tener acceso.",sub:"Conectamos a refugiados y profesionales desplazados con vías laborales legales, empleadores responsables y oportunidades financieras.",n_home:"Inicio",n_how:"Cómo funciona",n_legal:"Acceso legal y financiero",n_impact:"Impacto global",n_join:"Empezar",cta1:"Crear mi perfil",cta2:"Explorar la plataforma",cta3:"Para empleadores",bar_h:"Las barreras que abordamos",how_h:"Cómo funciona",ce_h:"Explorador de países",search:"Buscar país",im_h:"Impacto global",j_h:"Empezar",j_btn:"Revisar mis datos",tag:"El talento no tiene fronteras. Las oportunidades tampoco."},
+pt:{h1:"Suas habilidades têm valor. Seu futuro deve ter acesso.",sub:"Conectamos refugiados e profissionais deslocados a caminhos legais de trabalho, empregadores responsáveis e oportunidades financeiras.",n_home:"Início",n_how:"Como funciona",n_legal:"Acesso jurídico e financeiro",n_impact:"Impacto global",n_join:"Começar",cta1:"Criar meu perfil",cta2:"Explorar a plataforma",cta3:"Para empregadores",bar_h:"As barreiras que enfrentamos",how_h:"Como funciona",ce_h:"Explorador de países",search:"Pesquisar país",im_h:"Impacto global",j_h:"Começar",j_btn:"Verificar meus dados",tag:"Talento não tem fronteiras. Oportunidades também não."},
+sw:{h1:"Ujuzi wako una thamani. Mustakabali wako unastahili fursa.",sub:"Tunaunganisha wakimbizi na wataalamu waliohamishwa na njia halali za kazi, waajiri wanaowajibika na fursa za kifedha.",n_home:"Mwanzo",n_how:"Jinsi inavyofanya kazi",n_legal:"Upatikanaji wa kisheria na kifedha",n_impact:"Athari za kimataifa",n_join:"Anza",cta1:"Tengeneza wasifu",cta2:"Gundua jukwaa",cta3:"Kwa waajiri",bar_h:"Vikwazo tunavyoshughulikia",how_h:"Jinsi inavyofanya kazi",ce_h:"Kigunduzi cha nchi",search:"Tafuta nchi",im_h:"Athari za kimataifa",j_h:"Anza",j_btn:"Kagua taarifa zangu",tag:"Kipaji hakina mipaka. Fursa pia."}
+};
+var X={
+fr:{n_about:'À propos',n_leg:'Accès juridique',n_fin:'Accès financier',n_emp:'Employeurs',n_jobs:'Emplois',n_rec:'Recruter'},
+ar:{n_about:'من نحن',n_leg:'الوصول القانوني',n_fin:'الوصول المالي',n_emp:'أصحاب العمل',n_jobs:'الوظائف',n_rec:'التوظيف'},
+es:{n_about:'Acerca de',n_leg:'Acceso legal',n_fin:'Acceso financiero',n_emp:'Empleadores',n_jobs:'Empleos',n_rec:'Contratar'},
+pt:{n_about:'Sobre',n_leg:'Acesso jurídico',n_fin:'Acesso financeiro',n_emp:'Empregadores',n_jobs:'Vagas',n_rec:'Recrutar'},
+sw:{n_about:'Kuhusu',n_leg:'Upatikanaji wa kisheria',n_fin:'Upatikanaji wa kifedha',n_emp:'Waajiri',n_jobs:'Kazi',n_rec:'Kuajiri'},
+din:{},nus:{},
+de:{n_home:'Startseite',n_about:'Über uns',n_how:'So funktioniert’s',n_leg:'Rechtlicher Zugang',n_fin:'Finanzieller Zugang',n_emp:'Arbeitgeber',n_jobs:'Stellen',n_rec:'Rekrutieren',n_impact:'Globale Wirkung',n_join:'Loslegen',cta1:'Profil erstellen'},
+it:{n_home:'Home',n_about:'Chi siamo',n_how:'Come funziona',n_leg:'Accesso legale',n_fin:'Accesso finanziario',n_emp:'Datori di lavoro',n_jobs:'Lavori',n_rec:'Recluta',n_impact:'Impatto globale',n_join:'Inizia',cta1:'Crea il tuo profilo'},
+ru:{n_home:'Главная',n_about:'О нас',n_how:'Как это работает',n_leg:'Правовой доступ',n_fin:'Финансовый доступ',n_emp:'Работодатели',n_jobs:'Вакансии',n_rec:'Подбор персонала',n_impact:'Глобальный эффект',n_join:'Начать',cta1:'Создать профиль'},
+tr:{n_home:'Ana sayfa',n_about:'Hakkımızda',n_how:'Nasıl çalışır',n_leg:'Hukuki erişim',n_fin:'Finansal erişim',n_emp:'İşverenler',n_jobs:'İş ilanları',n_rec:'İşe alım',n_impact:'Küresel etki',n_join:'Başla',cta1:'Profil oluştur'},
+zh:{n_home:'首页',n_about:'关于我们',n_how:'运作方式',n_leg:'法律服务',n_fin:'金融服务',n_emp:'雇主',n_jobs:'找工作',n_rec:'招聘',n_impact:'全球影响',n_join:'开始使用',cta1:'创建个人资料'},
+ja:{n_home:'ホーム',n_about:'私たちについて',n_how:'仕組み',n_leg:'法的アクセス',n_fin:'金融アクセス',n_emp:'雇用主',n_jobs:'求人',n_rec:'採用',n_impact:'グローバルな影響',n_join:'始める',cta1:'プロフィールを作成'},
+ko:{n_home:'홈',n_about:'소개',n_how:'이용 방법',n_leg:'법률 지원',n_fin:'금융 접근',n_emp:'고용주',n_jobs:'일자리',n_rec:'채용',n_impact:'글로벌 영향',n_join:'시작하기',cta1:'프로필 만들기'},
+hi:{n_home:'होम',n_about:'हमारे बारे में',n_how:'यह कैसे काम करता है',n_leg:'कानूनी सहायता',n_fin:'वित्तीय पहुँच',n_emp:'नियोक्ता',n_jobs:'नौकरियाँ',n_rec:'भर्ती',n_impact:'वैश्विक प्रभाव',n_join:'शुरू करें',cta1:'प्रोफ़ाइल बनाएँ'},
+bn:{n_home:'হোম',n_about:'আমাদের সম্পর্কে',n_how:'কীভাবে কাজ করে',n_leg:'আইনি সহায়তা',n_fin:'আর্থিক সেবা',n_emp:'নিয়োগকর্তা',n_jobs:'চাকরি',n_rec:'নিয়োগ',n_impact:'বৈশ্বিক প্রভাব',n_join:'শুরু করুন',cta1:'প্রোফাইল তৈরি করুন'},
+ur:{n_home:'ہوم',n_about:'ہمارے بارے میں',n_how:'یہ کیسے کام کرتا ہے',n_leg:'قانونی رسائی',n_fin:'مالی رسائی',n_emp:'آجر',n_jobs:'ملازمتیں',n_rec:'بھرتی',n_impact:'عالمی اثر',n_join:'شروع کریں',cta1:'پروفائل بنائیں'},
+fa:{n_home:'خانه',n_about:'درباره ما',n_how:'چگونه کار می‌کند',n_leg:'دسترسی حقوقی',n_fin:'دسترسی مالی',n_emp:'کارفرمایان',n_jobs:'فرصت‌های شغلی',n_rec:'استخدام',n_impact:'تأثیر جهانی',n_join:'شروع کنید',cta1:'ساخت نمایه'},
+id:{n_home:'Beranda',n_about:'Tentang kami',n_how:'Cara kerja',n_leg:'Akses hukum',n_fin:'Akses keuangan',n_emp:'Pemberi kerja',n_jobs:'Lowongan',n_rec:'Rekrutmen',n_impact:'Dampak global',n_join:'Mulai',cta1:'Buat profil'},
+am:{n_home:'መነሻ',n_about:'ስለ እኛ',n_how:'እንዴት እንደሚሰራ',n_leg:'ህጋዊ ድጋፍ',n_fin:'የገንዘብ አገልግሎት',n_emp:'አሠሪዎች',n_jobs:'ሥራዎች',n_rec:'ቅጥር',n_impact:'ዓለም አቀፍ ተጽዕኖ',n_join:'ጀምር',cta1:'መገለጫ ፍጠር'},
+so:{n_home:'Hoyga',n_about:'Nagu saabsan',n_how:'Sida ay u shaqeyso',n_leg:'Gelitaanka sharciga',n_fin:'Gelitaanka dhaqaalaha',n_emp:'Shaqo-bixiyeyaasha',n_jobs:'Shaqooyin',n_rec:'Shaqaaleysiin',n_impact:'Saameynta caalamiga',n_join:'Bilow',cta1:'Samee xogtaada'},
+ha:{n_home:'Gida',n_about:'Game da mu',n_how:'Yadda yake aiki',n_leg:'Samun doka',n_fin:'Samun kuɗi',n_emp:'Masu ɗaukar aiki',n_jobs:'Ayyuka',n_rec:'Ɗaukar ma’aikata',n_impact:'Tasirin duniya',n_join:'Fara',cta1:'Ƙirƙiri bayananka'},
+zu:{n_home:'Ikhaya',n_about:'Mayelana nathi',n_how:'Indlela esebenza ngayo',n_leg:'Ukufinyelela komthetho',n_fin:'Ukufinyelela ezimalini',n_emp:'Abaqashi',n_jobs:'Imisebenzi',n_rec:'Ukuqasha',n_impact:'Umthelela womhlaba',n_join:'Qala',cta1:'Dala iphrofayela'}
+};
+for(var xk in X){T[xk]=Object.assign(T[xk]||{},X[xk])}
+var $=function(s){return document.querySelector(s)},EN={};
+document.querySelectorAll("[data-i]").forEach(function(e){EN[e.dataset.i]=e.textContent});
+function setLang(l){
+ try{localStorage.setItem("rsg-lang",l)}catch(e){}
+ document.documentElement.lang=l;document.documentElement.dir=["ar","fa","ur"].indexOf(l)>-1?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(function(e){var k=e.dataset.i;e.textContent=(T[l]&&T[l][k])||EN[k]});
+ $("#lang").value=l;var ln=$("#langnote");ln.hidden=l==="en"||!!(T[l]&&T[l].h1);ln.textContent="\u201c"+$("#lang").selectedOptions[0].text+"\u201d is only partly translated or not translated yet. Untranslated text appears in English. Translations should be reviewed by native speakers before launch.";fmt();
+}
+var C=[["Kenya","Africa","KES"],["Uganda","Africa","UGX"],["South Sudan","Africa","SSP"],["Ethiopia","Africa","ETB"],["South Africa","Africa","ZAR"],["Nigeria","Africa","NGN"],["Ghana","Africa","GHS"],["Canada","Americas","CAD"],["United States","Americas","USD"],["Brazil","Americas","BRL"],["Colombia","Americas","COP"],["United Kingdom","Europe","GBP"],["France","Europe","EUR"],["Germany","Europe","EUR"],["Spain","Europe","EUR"],["Portugal","Europe","EUR"],["Jordan","Asia","JOD"],["Lebanon","Asia","LBP"],["Türkiye","Asia","TRY"],["Bangladesh","Asia","BDT"],["Australia","Oceania","AUD"]];
+var sel=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function list(){
+ var q=$("#q").value.trim().toLowerCase(),h="";
+ C.filter(function(c){return c[0].toLowerCase().indexOf(q)>-1}).forEach(function(c){h+='<button type="button" aria-pressed="'+(sel===c[0])+'" data-c="'+esc(c[0])+'">'+esc(c[0])+"</button>"});
+ $("#clist").innerHTML=h||"<p>No country matches. Try another spelling.</p>";
+}
+function detail(){
+ var d=$("#cdetail");if(!sel){d.innerHTML="<p>Select a country to see its verification status.</p>";return}
+ var c=C.filter(function(x){return x[0]===sel})[0];
+ d.innerHTML='<h3>'+esc(c[0])+' <span class="demo">DEMO DATA</span></h3><p><span class="badge">Not yet verified</span></p><dl><dt>Region</dt><dd>'+c[1]+'</dd><dt>Local currency</dt><dd>'+c[2]+'</dd><dt>Legal requirements</dt><dd>None published yet</dd><dt>Official sources</dt><dd>To be added by a named reviewer</dd><dt>Last verified</dt><dd>Never</dd><dt>Legal aid partners</dt><dd>None verified</dd><dt>Financial providers</dt><dd>None verified</dd></dl><div class="note">This country is not shown as supported. Rules, partners and providers appear only after verification with source, date and reviewer.</div>';
+}
+function fmt(){
+ var a=parseFloat($("#amt").value),cu=$("#cur").value,tz=$("#tz").value,l=document.documentElement.lang,o="";
+ try{o=isNaN(a)?"Enter an amount.":new Intl.NumberFormat(l,{style:"currency",currency:cu}).format(a)+" — "+new Intl.DateTimeFormat(l,{dateStyle:"full",timeStyle:"short",timeZone:tz}).format(new Date())+" ("+tz+")"}catch(e){o="This currency or time zone is not supported here."}
+ $("#fmtout").textContent=o;
+}
+function stats(){
+ var jobs=DB?cloudJobs:posted,byC={};
+ jobs.forEach(function(j){byC[j.c]=(byC[j.c]||0)+1});
+ return{jobs:jobs,open:jobs.filter(function(j){return jst(j)==="open"}).length,byC:byC,apps:DB?appsRaw.length:apps.length,dec:Object.keys(decMap).length};
+}
+function kpis(){
+ var S=stats(),nc=Object.keys(S.byC).filter(function(c){return c!=="Remote (global)"}).length;
+ $("#imn").textContent=DB?"Live figures from this platform\u2019s shared database. Only real postings and applications are counted.":"The shared backend is not available here, so these figures come only from this browser.";
+ var k=[["Job postings",S.jobs.length],["Open for applications",S.open],["Countries with postings",nc],["Applications sent",S.apps],["Decisions sent",S.dec]];
+ $("#kpis").innerHTML=k.map(function(x){return '<div class="card"><div style="font:700 2rem Georgia,serif">'+x[1]+'</div>'+x[0]+'</div>'}).join("");
+ var reg={};Object.keys(S.byC).forEach(function(c){var m=C.filter(function(x){return x[0]===c})[0],r=m?m[1]:"Remote or other";reg[r]=(reg[r]||0)+S.byC[c]});
+ var r=Object.keys(reg).sort(function(a,b){return reg[b]-reg[a]}),mx=Math.max(1,reg[r[0]]||1);
+ $("#bars").innerHTML=r.length?r.map(function(x){return '<div class="bar-r"><span>'+esc(x)+'</span><div class="track"><div class="fill" style="width:'+reg[x]/mx*100+'%"></div></div><span>'+reg[x]+"</span></div>"}).join(""):"<p style=\"margin:0\">No job postings yet.</p>";
+}
+function drawHero(){
+ var S=stats(),svg=$("#heroNet"),NS="http://www.w3.org/2000/svg",cs=Object.keys(S.byC).sort(function(a,b){return S.byC[b]-S.byC[a]}).slice(0,10),cx=200,cy=120;
+ while(svg.firstChild)svg.removeChild(svg.firstChild);
+ function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;svg.appendChild(e);return e}
+ var pos=cs.map(function(c,i){var g=i/cs.length*Math.PI*2-Math.PI/2;return[cx+Math.cos(g)*120,cy+Math.sin(g)*80]});
+ pos.forEach(function(q){el("line",{x1:cx,y1:cy,x2:q[0],y2:q[1],stroke:"#5f8c80","stroke-width":1.4})});
+ el("circle",{cx:cx,cy:cy,r:12,fill:"#E9F7F0"});el("circle",{cx:cx,cy:cy,r:6,fill:"#15966B"});
+ cs.forEach(function(c,i){var q=pos[i],n=S.byC[c];el("circle",{cx:q[0],cy:q[1],r:6+Math.min(8,n*2),fill:"#15966B"});
+  el("text",{x:q[0],y:q[1]+(q[1]>=cy?26:-16),"text-anchor":"middle",fill:"#cfe6dd","font-size":11},c+" ("+n+")")});
+ el("text",{x:20,y:250,fill:"#cfe6dd","font-size":12},cs.length?"Live data: countries with job postings. Larger dots mean more postings.":(DB?"No job postings yet. This fills in as organizations post jobs.":"Live figures need the shared backend."));
+ var st=[["Open jobs",S.open],["Countries",Object.keys(S.byC).filter(function(c){return c!=="Remote (global)"}).length],["Applications",S.apps],["Decisions sent",S.dec]];
+ $("#heroStats").innerHTML=st.map(function(x){return '<div><strong style="font:700 1.6rem Georgia,serif;display:block">'+x[1]+'</strong><span style="color:#cfe6dd;font-size:.85rem">'+x[0]+'</span></div>'}).join("");
+}
+function refreshLive(){drawHero();kpis()}
+function route(){
+ var h=(curHash()||"#home").slice(1);
+ var v=$("#v-"+h)?h:"home";
+ document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("on",e.id==="v-"+v)});
+ document.querySelectorAll("nav a").forEach(function(a){if(a.getAttribute("href")==="#"+(curHash().slice(1)||"home"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ window.scrollTo(0,0);
+}
+$("#clist").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;sel=b.dataset.c;list();detail()});
+$("#q").addEventListener("input",list);
+["#amt","#cur","#tz"].forEach(function(s){$(s).addEventListener("input",fmt)});
+$("#lang").addEventListener("change",function(){setLang(this.value)});
+$("#cur").innerHTML=["USD","EUR","GBP","KES","UGX","SSP","ETB","CAD","AUD","ZAR","NGN","GHS"].map(function(c){return "<option>"+c+"</option>"}).join("");
+$("#tz").innerHTML=["UTC","Africa/Nairobi","Europe/London","Europe/Paris","America/New_York","America/Toronto","Asia/Amman","Australia/Sydney"].map(function(c){return "<option>"+c+"</option>"}).join("");
+$("#tz").value="Africa/Nairobi";
+$("#jc").innerHTML='<option value="">—</option>'+C.map(function(c){return "<option>"+esc(c[0])+"</option>"}).join("");
+$("#jf").addEventListener("submit",function(e){
+ e.preventDefault();var m=[];
+ if($("#jn").value.trim().length<2)m.push("Enter your full name.");
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#je").value))m.push("Enter a valid email address.");
+ if(!$("#jr").value)m.push("Choose how you are joining.");
+ if(!$("#jc").value)m.push("Choose your country of residence.");
+ if(!$("#jk").checked)m.push("Consent is required to continue.");
+ var er=$("#jerr");er.style.color="";
+ if(m.length){er.textContent=m.join(" ");return}
+ if(!DB){er.textContent="Details look valid, but nothing was saved because the shared backend is not available here.";return}
+ er.textContent="Saving\u2026";var f=this;
+ DB.doc("registrations/"+UID).set({n:$("#jn").value.trim(),e:$("#je").value.trim(),r:$("#jr").value,c:$("#jc").value,consent:true,ts:Date.now()}).then(function(){f.reset();er.style.color="var(--em)";er.textContent="Thank you. Your registration request was saved and the team will review it."}).catch(function(){er.textContent="Could not save. Check that you are signed in with Contributor access, then try again."});
+});
+var JOBS=[];
+function dstr(n){var d=new Date(),p=function(x){return(x<10?"0":"")+x};d.setDate(d.getDate()+n);return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+function fd(s){return new Date(s+"T00:00:00").toLocaleDateString(document.documentElement.lang,{dateStyle:"medium"})}
+function jst(j){if(!j.s)return"open";var t=dstr(0);return j.s>t?"upcoming":(j.x<t?"closed":"open")}
+function v(i){return $("#"+i).value.trim()}
+function det(a){var f=a.f||{},r=[["Phone",f.ph],["Residence",f.rc],["Title",f.ti],["Experience",f.ye],["Education",f.ed],["Skills",f.sk],["Languages",f.la],["Certifications",f.ce],["Work permission (self-declared)",f.wa],["Documents available",f.dc],["Available from",f.av],["Link",f.po],["References",f.rf],["Screening answer",f.sa],["Cover letter",a.m]].filter(function(x){return x[1]});return '<details><summary>View full application</summary><dl style="margin-top:10px;grid-template-columns:1fr">'+r.map(function(x){return "<dt>"+x[0]+"</dt><dd>"+esc(x[1])+"</dd>"}).join("")+"</dl></details>"}
+function setDates(){$("#pds").value=dstr(0);$("#pde").value=dstr(30)}
+function ld(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}}
+function sv2(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var posted=ld("rsg-jobs"),apps=ld("rsg-apps"),applyId=null;
+var DB=null,UID=null,ISADMIN=false,CANW=true,cloudJobs=[],cloudApps=[],myApps=[],statusMap={};
+function allJobs(){return JOBS.concat(DB?cloudJobs:posted)}
+function flat(sn){var o=[];sn.docs.forEach(function(d){var it=(d.data()||{}).items||{};Object.keys(it).forEach(function(k){var x=Object.assign({},it[k]);x.u=d.id;o.push(x)})});return o.sort(function(a,b){return(b.ts||0)-(a.ts||0)})}
+var MSG={
+wait:["Connecting to the shared backend\u2026","Connecting to the shared backend\u2026"],
+on:["Your details are checked, then saved as a registration request that the platform team reviews. This is not an account yet.","Jobs are saved to the shared backend and are visible to everyone who can open this site. New postings show as unverified. Applications are encrypted in your browser, so only the organization that posted the job can read them. The organization’s decision appears under Your applications."],
+ro:["You can browse, but your access level does not allow saving details here. Ask the site owner for Contributor access.","You can browse jobs, but your access level does not allow posting or applying. Ask the site owner for Contributor access."],
+off:["Preview only: this form checks your input but does not save anything, because the shared backend is not available here. It needs a signed-in claude.ai session.","Preview mode: jobs and applications are saved only in this browser, because the shared backend is not available here. New postings show as unverified."],
+err:["Shared data can\u2019t be reached right now. New submissions may fail.","Shared data can\u2019t be reached right now. What you see may be out of date, and new submissions may fail."]
+};
+function setMode(k){$("#jnote").textContent=MSG[k][0];$("#rnote").textContent=MSG[k][1]}
+function canRm(j){return !!DB&&j.id.charAt(0)==="p"&&(ISADMIN||j.u===UID)}
+async function rmJob(b){
+ var id=b.dataset.r,j=allJobs().filter(function(x){return x.id===id})[0];if(!j)return;
+ if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Click again to remove";return}
+ b.disabled=true;
+ try{var ref=DB.doc("jobs/"+j.u),sn=await ref.get(),it=Object.assign({},(sn.data()||{}).items);delete it[id];await ref.set({items:it})}
+ catch(x){b.disabled=false;b.textContent="Could not remove. Try again."}
+}
+//CRYPTO-START
+var CR=window.crypto&&window.crypto.subtle,ST=["Received","Shortlisted","Interview","Accepted","Rejected"],RSA={name:"RSA-OAEP",hash:"SHA-256"};
+function b64(buf){var b=new Uint8Array(buf),t="";for(var i=0;i<b.length;i++)t+=String.fromCharCode(b[i]);return btoa(t)}
+function unb64(t){var x=atob(t),b=new Uint8Array(x.length);for(var i=0;i<x.length;i++)b[i]=x.charCodeAt(i);return b}
+async function aesEnc(key,obj){var iv=crypto.getRandomValues(new Uint8Array(12)),ct=await CR.encrypt({name:"AES-GCM",iv:iv},key,new TextEncoder().encode(JSON.stringify(obj)));return{iv:b64(iv),ct:b64(ct)}}
+async function aesDec(key,p){var pt=await CR.decrypt({name:"AES-GCM",iv:unb64(p.iv)},key,unb64(p.ct));return JSON.parse(new TextDecoder().decode(pt))}
+async function wrapFor(pubJwk,rawKey){var pub=await CR.importKey("jwk",pubJwk,RSA,false,["encrypt"]);return b64(await CR.encrypt({name:"RSA-OAEP"},pub,rawKey))}
+async function unwrapWith(privKey,wk){var raw=await CR.decrypt({name:"RSA-OAEP"},privKey,unb64(wk));return CR.importKey("raw",raw,"AES-GCM",false,["decrypt"])}
+//CRYPTO-END
+var EK=null,appsRaw=[],empApps=[],myMeta=[],decMap={},noteMap={},drafts={},flash={},decCache={},procTok=0;
+async function loadEK(create){
+ if(EK)return EK;
+ var ref=DB.doc("data/users/"+UID+"/employer-key"),sn=await ref.get();
+ if(sn.exists){var d=sn.data();EK={pub:d.pub,priv:await CR.importKey("jwk",d.priv,RSA,false,["decrypt"])};return EK}
+ if(!create)return null;
+ var kp=await CR.generateKey({name:"RSA-OAEP",modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},true,["encrypt","decrypt"]);
+ var pub=await CR.exportKey("jwk",kp.publicKey),priv=await CR.exportKey("jwk",kp.privateKey);
+ await ref.set({pub:pub,priv:priv});EK={pub:pub,priv:kp.privateKey};return EK;
+}
+async function submitJob(nj,form,er){
+ er.style.color="";
+ if(!DB){posted.unshift(nj);sv2("rsg-jobs",posted);renderJobs();form.reset();setDates();er.style.color="var(--em)";er.textContent="Job saved in this browser only, because the shared backend is not available here.";return}
+ if(!CR){er.textContent="This browser does not support the secure features needed to post jobs.";return}
+ er.textContent="Publishing…";
+ try{var ek=await loadEK(true);nj.u=UID;nj.pk=ek.pub;var ref=DB.doc("jobs/"+UID),sn=await ref.get(),it=sn.exists?Object.assign({},(sn.data()||{}).items):{};it[nj.id]=nj;await ref.set({items:it});
+  form.reset();setDates();er.style.color="var(--em)";er.textContent="Job published. Applications will arrive under Recruit, readable only by you."}
+ catch(x){er.textContent="Could not publish. Check that you are signed in with Contributor access, then try again."}
+}
+async function submitApp(ap,j,form,er){
+ er.style.color="";
+ if(!DB){apps.unshift(ap);sv2("rsg-apps",apps);renderApps();form.reset();er.style.color="var(--em)";er.textContent="Application saved in this browser only, because the shared backend is not available here.";return}
+ if(!CR){er.textContent="This browser does not support the secure features needed to apply.";return}
+ if(!j.pk||!j.u){er.textContent="This posting was made before secure applications existed. Ask the organization to post it again.";return}
+ er.textContent="Encrypting and sending…";
+ try{
+  var K=await CR.generateKey({name:"AES-GCM",length:256},true,["encrypt","decrypt"]),RK=await CR.generateKey({name:"AES-GCM",length:256},true,["encrypt","decrypt"]);
+  var rk=b64(await CR.exportKey("raw",RK)),enc=await aesEnc(K,Object.assign({},ap,{rk:rk})),wk=await wrapFor(j.pk,await CR.exportKey("raw",K));
+  var rec={id:ap.id,ts:ap.ts,jid:ap.jid,jt:ap.jt,to:j.u,iv:enc.iv,ct:enc.ct,wk:wk};
+  var ref=DB.doc("applications/"+UID),sn=await ref.get(),it=sn.exists?Object.assign({},(sn.data()||{}).items):{};it[ap.id]=rec;await ref.set({items:it});
+  await DB.doc("data/users/"+UID+"/app_"+ap.id).set({kind:"app",id:ap.id,ts:ap.ts,jid:ap.jid,jt:ap.jt,to:j.u,rk:rk,d:ap.d});
+  form.reset();er.style.color="var(--em)";er.textContent="Application sent. Only the organization that posted the job can read it. Follow its status under Recruit."}
+ catch(x){er.textContent="Could not send your application. Check that you are signed in with Contributor access, then try again."}
+}
+async function procEmp(){
+ var tok=++procTok,mine=appsRaw.filter(function(r){return r.to===UID});
+ if(!mine.length){empApps=[];renderApps();return}
+ var ek=null;try{ek=await loadEK(false)}catch(x){}
+ if(tok!==procTok)return;
+ if(ek)for(var i=0;i<mine.length;i++){var r=mine[i];if(!decCache[r.id]){try{decCache[r.id]=await aesDec(await unwrapWith(ek.priv,r.wk),r)}catch(x){}}}
+ if(tok!==procTok)return;
+ empApps=mine.map(function(r){return decCache[r.id]}).filter(Boolean);renderApps();
+}
+function okDec(m){var d=decMap[m.id];return d&&d.u===m.to&&ST.indexOf(d.s)>-1?d:null}
+async function decNotes(){
+ for(var i=0;i<myMeta.length;i++){var m=myMeta[i],d=okDec(m);
+  if(d&&d.n&&!noteMap[m.id+":"+d.ts]){try{var k=await CR.importKey("raw",unb64(m.rk),"AES-GCM",false,["decrypt"]);noteMap[m.id+":"+d.ts]=(await aesDec(k,d.n)).t}catch(x){}}}
+ renderApps();notify();
+}
+function notify(){
+ var box=$("#notif"),seen=ld("rsg-seen"),out=[];
+ myMeta.forEach(function(m){var d=okDec(m);if(d&&d.s!=="Received"&&seen.indexOf(m.id+":"+d.ts)<0)out.push([m,d])});
+ if(!out.length){box.hidden=true;return}
+ box.textContent="";box.hidden=false;
+ out.forEach(function(x){var q=document.createElement("p");q.style.margin="0 0 6px";q.textContent="Update on your application for \u201c"+x[0].jt+"\u201d: "+x[1].s+".";box.appendChild(q)});
+ var a=document.createElement("a");a.href="#recruit";a.textContent="View details";box.appendChild(a);box.appendChild(document.createTextNode(" "));
+ var b=document.createElement("button");b.type="button";b.className="btn alt";b.textContent="Dismiss";
+ b.onclick=function(){sv2("rsg-seen",seen.concat(out.map(function(x){return x[0].id+":"+x[1].ts})));notify()};box.appendChild(b);
+}
+async function sendDecision(id){
+ var a=(DB?empApps:apps).filter(function(x){return x.id===id})[0];if(!a)return;
+ var d=drafts[id]||{},st=d.s||(DB?stOf(id):a.s)||"Received",note=(d.n||"").trim();
+ if(!DB){a.s=st;sv2("rsg-apps",apps);flash[id]="Decision saved in this browser only.";renderApps();return}
+ try{
+  var it={s:st,ts:Date.now()};
+  if(note){var k=await CR.importKey("raw",unb64(a.rk),"AES-GCM",false,["encrypt"]);it.n=await aesEnc(k,{t:note})}
+  var ref=DB.doc("decisions/"+UID),sn=await ref.get(),all=sn.exists?Object.assign({},(sn.data()||{}).items):{};all[id]=it;await ref.set({items:all});
+  delete drafts[id];flash[id]="Decision sent to the applicant.";renderApps();
+ }catch(x){flash[id]="Could not send. Try again.";renderApps()}
+}
+async function connect(){
+ setMode("wait");
+ try{
+  if(!window.claude||!claude.use){setMode("off");return}
+  var us=await claude.use("user"),db=await claude.use("db");
+  if(!us||!db){setMode("off");return}
+  var id=await us.id();if(!id){setMode("off");return}
+  DB=db;UID=id;ISADMIN=await us.canEdit();CANW=await us.can("data.write");
+  var ok=CANW===false?"ro":"on";setMode(ok);
+  var tm=setTimeout(function(){setMode("err")},10000);
+  DB.collection("jobs").onSnapshot(function(sn){cloudJobs=flat(sn);if(!sn.metadata.fromCache){clearTimeout(tm);setMode(ok)}renderJobs()},function(){clearTimeout(tm);setMode("err")});
+  DB.collection("applications").onSnapshot(function(sn){appsRaw=flat(sn);procEmp()},function(){});
+  DB.collection("decisions").onSnapshot(function(sn){decMap={};sn.docs.forEach(function(d){var it=(d.data()||{}).items||{};Object.keys(it).forEach(function(k){var x=it[k];if(x&&ST.indexOf(x.s)>-1)decMap[k]={s:x.s,ts:x.ts,n:x.n,u:d.id}})});renderApps();decNotes()},function(){});
+  DB.collection("data/users/"+UID).onSnapshot(function(sn){myMeta=sn.docs.map(function(d){return d.data()}).filter(function(x){return x&&x.kind==="app"}).sort(function(a,b){return(b.ts||0)-(a.ts||0)});decNotes()},function(){});
+ }catch(e){DB=null;setMode("off")}
+}
+var CN=["Remote (global)"].concat(C.map(function(c){return c[0]}));
+$("#suCountry").innerHTML='<option value="">Choose country</option>'+C.map(function(c){return "<option>"+esc(c[0])+"</option>"}).join("");
+function money(j){
+ var per={hour:"hour",day:"day",week:"week",month:"month",year:"year",project:"project"}[j.per]||"month";
+ if(j.pt==="neg")return "Pay: negotiable";
+ var f=function(n){try{return new Intl.NumberFormat(document.documentElement.lang,{style:"currency",currency:j.cur}).format(n)}catch(e){return j.cur+" "+n}};
+ return (j.pt==="range"&&j.amx>j.amt?f(j.amt)+" – "+f(j.amx):f(j.amt))+" / "+per;
+}
+function payUi(){
+ var t=$("#ppt").value;
+ $("#pamw").style.display=$("#pcuw").style.display=t==="neg"?"none":"";
+ $("#pamxw").style.display=t==="range"?"":"none";
+ $("#pamL").textContent=t==="range"?"Minimum pay":"Pay amount";
+}
+$("#ppt").addEventListener("input",payUi);
+$("#pf").addEventListener("reset",function(){setTimeout(payUi,0)});
+function renderJobs(){
+ refreshLive();
+ var r=allJobs().filter(function(j){return jst(j)!=="closed"});
+ $("#jcount").textContent=r.length?r.length+" job"+(r.length>1?"s":"")+" found":"No jobs are listed yet. Check back soon.";
+ $("#joblist").innerHTML=r.map(function(j){var dm=j.id.charAt(0)==="d";
+ return '<article class="card"><span class="'+(dm?"demo":"badge")+'">'+(dm?"DEMO DATA":"Unverified posting")+'</span> <span class="badge'+(jst(j)==="open"?" ok":"")+'">'+({open:"Open for applications",upcoming:"Opens "+(j.s?fd(j.s):""),closed:"Closed "+(j.x?fd(j.x):"")}[jst(j)])+'</span><h3 style="margin-top:8px">'+esc(j.t)+'</h3><p style="margin-bottom:6px"><strong>'+esc(j.o)+'</strong> ('+esc(j.ty)+')</p><p style="margin-bottom:6px;color:var(--mu)">'+esc(j.c)+' · '+esc(j.m)+' · '+esc(j.k)+'</p><p style="margin-bottom:6px">'+esc(money(j))+'</p><p>'+esc(j.d)+'</p>'+(j.s?'<p style="font-size:.88rem;color:var(--mu)">Applications: '+fd(j.s)+' to '+fd(j.x)+'</p>':'')+'<p style="font-size:.88rem;color:var(--mu)">Work authorization for '+esc(j.c)+': not verified. Check official sources.</p>'+(jst(j)==="open"?'<button class="btn" type="button" data-a="'+esc(j.id)+'">Apply</button>':'<button class="btn" type="button" disabled>'+(jst(j)==="upcoming"?"Not open yet":"Applications closed")+'</button>')+(canRm(j)?' <button class="btn alt" type="button" data-r="'+esc(j.id)+'">Delete</button>':'')+'</article>'}).join("");
+}
+function stOf(id){var d=decMap[id];return d&&d.u===UID&&ST.indexOf(d.s)>-1?d.s:"Received"}
+function appCard(a){
+ var i=esc(a.id),st=DB?stOf(a.id):(a.s||"Received"),dr=drafts[a.id]||{},cur=dr.s||st;
+ return '<div class="card"><h3>'+esc(a.n)+'</h3><p style="margin-bottom:4px">For: '+esc(a.jt)+'</p><p style="margin-bottom:4px;color:var(--mu)">'+esc(a.e)+' · '+esc(a.d)+'</p>'+det(a)+'<label for="st'+i+'">Decision</label><select id="st'+i+'" data-d="'+i+'">'+ST.map(function(x){return "<option"+(x===cur?" selected":"")+">"+x+"</option>"}).join("")+'</select>'+(DB?'<label for="nt'+i+'">Note to the applicant (optional)</label><textarea id="nt'+i+'" data-n="'+i+'" rows="2">'+esc(dr.n||"")+'</textarea>':'')+'<div class="row" style="margin-top:10px"><button class="btn" type="button" data-send="'+i+'">'+(DB?"Send decision":"Save decision")+'</button></div><p style="color:var(--mu);margin:8px 0 0;font-size:.9rem">'+esc(flash[a.id]||("Current status: "+st))+'</p></div>';
+}
+function renderApps(){
+ refreshLive();
+ var emp=DB?empApps:apps,el=$("#applist");
+ el.innerHTML=emp.length?emp.map(appCard).join(""):"<p>"+(DB?"No applications to your jobs yet. They appear here and are decrypted only in your browser.":"No applications yet. They appear here when someone applies from Find jobs.")+"</p>";
+ if(DB){
+  $("#mylist").innerHTML=myMeta.length?myMeta.map(function(m){var d=okDec(m),nt=d&&noteMap[m.id+":"+d.ts];return '<div class="card"><h3>'+esc(m.jt)+'</h3><p style="color:var(--mu);margin-bottom:6px">Applied '+esc(m.d||"")+'</p><p><span class="badge'+(d&&d.s==="Accepted"?" ok":"")+'">Status: '+esc(d?d.s:"Received")+'</span></p>'+(nt?'<p>Note from the organization: '+esc(nt)+'</p>':'')+'</div>'}).join(""):"<p>You have not applied to a job yet.</p>";
+ }else{
+  $("#mylist").innerHTML=apps.length?apps.map(function(a){return '<div class="card"><h3>'+esc(a.jt)+'</h3><p style="color:var(--mu)">Applied '+esc(a.d||"")+'</p><p><span class="badge">Status: '+esc(a.s||"Received")+'</span></p></div>'}).join(""):"<p>You have not applied to a job yet.</p>";
+ }
+}
+$("#pc").innerHTML=CN.map(function(c){return "<option>"+esc(c)+"</option>"}).join("");
+$("#pcu").innerHTML=$("#cur").innerHTML;$("#arc").innerHTML='<option value="">—</option>'+CN.slice(1).map(function(c){return "<option>"+esc(c)+"</option>"}).join("");
+$("#joblist").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.r){rmJob(b);return}if(!b.dataset.a)return;applyId=b.dataset.a;var j=allJobs().filter(function(x){return x.id===applyId})[0];$("#aht").textContent="Apply: "+j.t+" at "+j.o;$("#aerr").textContent="";$("#areq").textContent=j.q||"No specific requirements listed.";$("#asqw").hidden=!j.sq;$("#asql").textContent=j.sq||"";$("#applycard").hidden=false;$("#applycard").scrollIntoView();$("#an").focus()});
+$("#acancel").addEventListener("click",function(){$("#applycard").hidden=true});
+$("#af").addEventListener("submit",function(e){
+ e.preventDefault();var m=[];
+ if($("#an").value.trim().length<2)m.push("Enter your full name.");
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#ae").value))m.push("Enter a valid email address.");
+ if(!$("#ac").checked)m.push("Consent is required to send your application.");
+ if(!$("#arc").value)m.push("Choose your country of residence.");
+ if(v("ati").length<2)m.push("Enter your professional title.");
+ if(!$("#aye").value)m.push("Choose your years of experience.");
+ if(!$("#aed").value)m.push("Choose your education level.");
+ if(v("ask").length<3)m.push("List your key skills.");
+ if(v("ala").length<2)m.push("List the languages you speak.");
+ if(!$("#awa").value)m.push("Answer the work permission question, or choose Prefer not to say.");
+ if(!$("#aav").value)m.push("Enter the date you can start.");
+ if(v("apo")&&!/^https?:\/\/\S+\.\S+/.test(v("apo")))m.push("Enter a link starting with https://.");
+ if(v("am2").length<30)m.push("Write a cover letter of at least 30 characters.");
+ if(!$("#asqw").hidden&&v("asq").length<2)m.push("Answer the screening question.");
+ if(!$("#adc").checked)m.push("Confirm your information is accurate.");
+ var er=$("#aerr");
+ if(m.length){er.style.color="";er.textContent=m.join(" ");return}
+ var j=allJobs().filter(function(x){return x.id===applyId})[0];
+ if(jst(j)!=="open"){er.style.color="";er.textContent="Applications for this job are not open.";return}
+ var dcs=[].map.call(document.querySelectorAll("input[name=ad]:checked"),function(x){return x.value}).join(", ");
+ var ap={id:"a"+Date.now(),ts:Date.now(),jid:applyId,jt:j.t+" at "+j.o,n:v("an"),e:v("ae"),m:v("am2"),s:"Received",d:new Date().toLocaleDateString(document.documentElement.lang),f:{ph:v("aph"),rc:$("#arc").value,ti:v("ati"),ye:$("#aye").value,ed:$("#aed").value,sk:v("ask"),la:v("ala"),ce:v("ace"),wa:$("#awa").value,dc:dcs,av:$("#aav").value,po:v("apo"),rf:v("arf"),sa:v("asq")}};submitApp(ap,j,this,er);
+});
+$("#applist").addEventListener("input",function(e){var t=e.target,id=t.dataset.d||t.dataset.n;if(!id)return;var d=drafts[id]=drafts[id]||{};if(t.dataset.d)d.s=t.value;else d.n=t.value});
+$("#applist").addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.dataset.send)sendDecision(b.dataset.send)});
+$("#pf").addEventListener("submit",function(e){
+ e.preventDefault();var m=[],a=parseFloat($("#pam").value),ax=parseFloat($("#pamx").value),pt=$("#ppt").value;
+ if($("#po").value.trim().length<2)m.push("Enter the organization name.");
+ if(!$("#pt").value)m.push("Choose an organization type.");
+ if($("#pti").value.trim().length<3)m.push("Enter a job title.");
+ if(pt!=="neg"){if(isNaN(a)||a<=0)m.push(pt==="range"?"Enter the minimum pay above zero.":"Enter a pay amount above zero.");else if(pt==="range"&&(isNaN(ax)||ax<a))m.push("The maximum pay must be equal to or higher than the minimum.")}
+ if($("#pd").value.trim().length<20)m.push("Describe the role in at least 20 characters.");
+ if(!$("#pcf").checked)m.push("Confirm you are authorized to advertise this role.");
+ if(!$("#pds").value||!$("#pde").value)m.push("Choose when applications open and close.");
+ else if($("#pde").value<$("#pds").value)m.push("The closing date must be on or after the opening date.");
+ else if($("#pde").value<dstr(0))m.push("The closing date has already passed.");
+ var er=$("#perr");
+ if(m.length){er.style.color="";er.textContent=m.join(" ");return}
+ var nj={id:"p"+Date.now(),ts:Date.now(),t:$("#pti").value.trim(),o:$("#po").value.trim(),ty:$("#pt").value,c:$("#pc").value,m:$("#pm").value,k:$("#pk").value,cur:$("#pcu").value,amt:pt==="neg"?0:a,pt:pt,amx:pt==="range"?ax:0,per:$("#ppr").value,d:$("#pd").value.trim(),q:$("#pq").value.trim(),sq:$("#psq").value.trim(),s:$("#pds").value,x:$("#pde").value};submitJob(nj,this,er);
+});
+
+// Account authentication: expects POST /api/auth/register and POST /api/auth/login.
+// Configure window.RSG_API_BASE before this script when the API is hosted on another domain.
+// Where the backend lives. Served by server.js it is the same site (""). Opened as a file, it uses the local server.
+// For a separate host, set window.RSG_API_BASE = "https://your-api.example.com" in a script tag before this one.
+var RSG_API_BASE = window.RSG_API_BASE || (location.protocol === "file:" ? "http://localhost:3000" : "");
+// With no backend configured, accounts are kept in this browser only (demo mode).
+function rsgLocal(path,payload){
+ if(!window.crypto||!crypto.subtle)return Promise.reject(new Error("This browser cannot create accounts securely. Please use a current browser over HTTPS."));
+ var enc=new TextEncoder();
+ function hx(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+ function load(){try{return JSON.parse(localStorage.getItem("rsg-accts")||"{}")}catch(e){return {}}}
+ function save(o){try{localStorage.setItem("rsg-accts",JSON.stringify(o));if(window.__acctPush)window.__acctPush()}catch(e){throw new Error("Your browser blocked saving the account. Allow site storage and try again.")}}
+ function tok(){var a=new Uint8Array(16);crypto.getRandomValues(a);return hx(a)}
+ function hash(pw,salt,it){return crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]).then(function(k){return crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode(salt),iterations:it||100000},k,256)}).then(hx)}
+ var email=String(payload.email||"").trim().toLowerCase(),db=load();
+ if(path==="/api/auth/register"){
+  if(db[email])return Promise.reject(new Error("An account with this email already exists. Please log in."));
+  var salt=tok();
+  return hash(payload.password,salt,310000).then(function(h){db[email]={it:310000,name:payload.name,role:payload.role,country:payload.country,org:payload.org||null,salt:salt,h:h};save(db);return {user:{role:payload.role},token:tok()}});
+ }
+ var a=db[email];
+ if(!a)return Promise.reject(new Error("Incorrect email or password. If you have not registered on this device, create an account first."));
+ return hash(payload.password,a.salt,a.it).then(function(h){if(h!==a.h)throw new Error("Incorrect email or password.");return {user:{role:a.role,org:a.org||null},token:tok()}});
+}
+function rsgApi(path,payload){return RSG_API_BASE?rsgRemote(path,payload):rsgLocal(path,payload)}
+function rsgRemote(path, payload){
+ return fetch(RSG_API_BASE + path, {
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(payload)
+ }).then(async function(res){
+  var data={}; try{data=await res.json()}catch(e){}
+  if(!res.ok) throw new Error(data.message||data.error||"Request failed. Please try again.");
+  return data;
+ });
+}
+function rsgAuthPayload(data){
+ // Support common API response shapes: {user, token}, {data:{user,token}},
+ // {account, access_token}, or a direct user object.
+ var root=data||{};
+ var body=root.data||root.result||root;
+ var user=body.user||body.account||root.user||root.account||body;
+ var token=body.token||body.access_token||root.token||root.access_token||
+           (body.session&&body.session.access_token)||
+           (root.session&&root.session.access_token)||"";
+ var role=user.role||body.role||root.role||"";
+ return {token:token,role:String(role).toLowerCase().trim().replace(/[\s/-]+/g,"_")};
+}
+function rsgGoDashboard(role){
+ role=String(role||"").toLowerCase().trim().replace(/[\s/-]+/g,"_");
+ if(["employer","recruiter","organization","organisation","employer_recruiter"].indexOf(role)>-1){
+  role="employer";
+  localStorage.setItem("rsg-role",role);
+  go("#recruit");
+  return;
+ }
+ if(["job_seeker","jobseeker","applicant","candidate","refugee_or_displaced_professional"].indexOf(role)>-1){
+  role="job_seeker";
+  localStorage.setItem("rsg-role",role);
+  go("#applicant");
+  return;
+ }
+ throw new Error("Your account role is missing or unsupported. Please contact the administrator.");
+}
+function rsgLogout(){
+ localStorage.removeItem("rsg-token");
+ localStorage.removeItem("rsg-role");
+ go("#home");
+}
+function orgUi(){
+ $("#orgBox").style.display=$("#suRole").value==="employer"?"":"none";
+ $("#orgOtherW").style.display=$("#orgType").value==="Other"?"":"none";
+}
+$("#orgRC").innerHTML='<option value="">Choose country</option>'+C.map(function(c){return "<option>"+esc(c[0])+"</option>"}).join("");
+orgUi();$("#suRole").addEventListener("input",orgUi);$("#orgType").addEventListener("input",orgUi);
+/* Navigation that works even where the browser ignores #links (some previews and embedded viewers) */
+function curHash(){return window.__h!==undefined?window.__h:location.hash}
+function go(h){
+ window.__h=h;
+ try{if(location.hash!==h)location.hash=h}catch(e){}
+ route();
+}
+document.addEventListener("click",function(e){
+ var a=e.target.closest&&e.target.closest('a[href^="#"]');
+ if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+ var h=a.getAttribute("href");if(h.length<2||h==="#main")return;
+ e.preventDefault();go(h);
+});
+/* Make form messages impossible to miss: bring them into view when they appear */
+["#suError","#liError"].forEach(function(sel){
+ var el=$(sel);el.style.fontWeight="600";
+ new MutationObserver(function(){if(el.textContent&&el.scrollIntoView)el.scrollIntoView({block:"center",behavior:"smooth"})}).observe(el,{childList:true,characterData:true,subtree:true});
+});
+/* Explains why the site is in browser-only mode, and how to fix it */
+function whyOff(){
+ var c=window.RSG_SUPABASE||{};
+ if(!(c.url&&c.anonKey))return "Supabase is not connected yet. Add your Supabase URL and anon key in config.js (or open this page with ?setup at the end of the address).";
+ if(!(window.supabase&&window.supabase.createClient))return "the Supabase library could not load. Check your internet connection and that scripts from cdn.jsdelivr.net are allowed.";
+ return "Supabase could not be reached. Check the URL and anon key, and that supabase_setup.sql was run in your project.";
+}
+/* ===== Backend connection (server.js). Falls back to browser-only demo mode when the server is not reachable. ===== */
+var SRV=false,SS=null,mine={},myTrack=ld("rsg-myapps"),lastSig="";
+function TOK(){try{return localStorage.getItem("rsg-token")||""}catch(e){return ""}}
+function ROLE(){try{return localStorage.getItem("rsg-role")||""}catch(e){return ""}}
+function api(method,path,body){
+ var h={},t=TOK();if(body!==undefined)h["Content-Type"]="application/json";if(t)h.Authorization="Bearer "+t;
+ return fetch(RSG_API_BASE+path,{method:method,headers:h,body:body!==undefined?JSON.stringify(body):undefined}).then(async function(r){
+  var d={};try{d=await r.json()}catch(e){}
+  if(!r.ok){var er=new Error(d.error||d.message||"Request failed. Please try again.");er.status=r.status;throw er}
+  return d;
+ });
+}
+rsgApi=function(path,payload){return SRV?rsgRemote(path,payload):rsgLocal(path,payload)};
+
+/* Header: Log in / Create account buttons, or the signed-in state */
+function authUi(){
+ var box=$("#authBox"),t=TOK(),r=ROLE();
+ if(t&&r){
+  var nm="";try{nm=localStorage.getItem("rsg-name")||""}catch(e){}
+  box.innerHTML='<span class="who"></span><a class="btn alt" href="#'+(r==="employer"?"recruit":"applicant")+'">Dashboard</a><button class="btn" type="button" id="logoutBtn">Log out</button>';
+  box.querySelector(".who").textContent=nm;
+  $("#logoutBtn").onclick=rsgLogout;
+ }else{
+  box.innerHTML='<a class="lnk" href="#login">Log in</a><a class="btn cta" href="#signup">Create account</a>';
+ }
+}
+$("#joblist").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!b.dataset.a)return;try{var n=localStorage.getItem("rsg-name"),m=localStorage.getItem("rsg-email");if(TOK()&&ROLE()==="job_seeker"){if(!$("#an").value&&n)$("#an").value=n;if(!$("#ae").value&&m)$("#ae").value=m}}catch(x){}});
+var _logout=rsgLogout;
+rsgLogout=function(){
+ try{localStorage.removeItem("rsg-name")}catch(e){}
+ mine={};empApps=[];lastSig="";
+ _logout();authUi();renderJobs();renderApps();
+};
+function clearSession(){try{["rsg-token","rsg-role","rsg-name"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}mine={};empApps=[];authUi()}
+
+/* Sign up */
+$("#signupForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var er=$("#suError");er.style.color="";er.textContent="";
+ var role=$("#suRole").value,email=v("suEmail").toLowerCase(),pw=$("#suPass").value;
+ if(!role){er.textContent="Choose an account type.";return}
+ if(v("suName").length<2){er.textContent="Enter your full name.";return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){er.textContent="Enter a valid email address.";return}
+ if(pw.length<8){er.textContent="Use a password of at least 8 characters.";return}
+ if(!$("#suCountry").value){er.textContent="Choose your country of residence (near the bottom of the form).";$("#suCountry").focus();return}
+ if(!$("#suConsent").checked){er.textContent="Please accept the privacy notice.";return}
+ var org=null;
+ if(role==="employer"){
+  var req=[["orgName","organization name"],["orgReg","registration or license number"],["orgAddr","physical address"],["orgPhone","organization phone number"],["orgPos","your position in the organization"]];
+  for(var i=0;i<req.length;i++){if(v(req[i][0]).length<2){er.textContent="Enter the "+req[i][1]+".";return}}
+  var ot=$("#orgType").value;
+  if(!ot){er.textContent="Choose your organization type.";return}
+  if(ot==="Other"&&v("orgOther").length<2){er.textContent="Please specify your organization type.";return}
+  if(!$("#orgRC").value){er.textContent="Choose the country of registration.";return}
+  if(!$("#orgAuth").checked){er.textContent="Please confirm you are authorized to represent this organization.";return}
+  org={name:v("orgName"),type:ot==="Other"?v("orgOther"):ot,reg:v("orgReg"),rc:$("#orgRC").value,addr:v("orgAddr"),phone:v("orgPhone"),web:v("orgWeb"),pos:v("orgPos"),about:v("orgAbout")};
+ }
+ var btn=this.querySelector("button[type=submit]");btn.disabled=true;er.textContent="Creating your account\u2026";
+ var form=this;
+ rsgApi("/api/auth/register",{name:v("suName"),email:email,password:pw,role:role,country:$("#suCountry").value,org:org}).then(function(res){
+  form.reset();orgUi();er.textContent="";
+  $("#liEmail").value=email;$("#liPass").value="";
+  var le=$("#liError");le.style.color="var(--em)";le.textContent=res&&res.confirm?"Account created. Check your email to confirm your address, then log in.":"Account created successfully. Please log in to continue to your dashboard.";
+  go("#login");
+ }).catch(function(x){er.style.color="";er.textContent=x.message||"Could not create the account."}).then(function(){btn.disabled=false});
+});
+
+/* Log in */
+$("#loginForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var er=$("#liError");er.style.color="";er.textContent="";
+ var email=v("liEmail").toLowerCase(),pw=$("#liPass").value;
+ if(!email||!pw){er.textContent="Enter your email and password.";return}
+ var btn=this.querySelector("button[type=submit]");btn.disabled=true;er.textContent="Logging in\u2026";
+ rsgApi("/api/auth/login",{email:email,password:pw}).then(function(data){
+  var p=rsgAuthPayload(data),u=data.user||{};
+  if(!p.token)throw new Error("The server did not return a session. Please try again.");
+  try{localStorage.setItem("rsg-token",p.token);localStorage.setItem("rsg-name",u.name||email);localStorage.setItem("rsg-email",email)}catch(x){}
+  try{var og=u.org;if(og&&og.name){$("#po").value=og.name;var pt0=$("#pt");if(og.type){var has=Array.prototype.some.call(pt0.options,function(o){return o.value===og.type||o.text===og.type});pt0.value=has?og.type:"Other"}}}catch(x){}
+  $("#liPass").value="";er.style.color="var(--em)";er.textContent="Login successful. Opening your dashboard\u2026";
+  rsgGoDashboard(p.role);authUi();
+  if(SRV)loadSrv(true);
+ }).catch(function(x){er.style.color="";er.textContent=x.message||"Could not log in."}).then(function(){btn.disabled=false});
+});
+
+/* Page access: employer dashboard and job-seeker dashboard need the right account */
+var _route=route;
+route=function(){
+ var h=curHash();
+ if(h==="#join"){go("#signup");return}
+ if(h==="#recruit"||h==="#applicant"){
+  var want=h==="#recruit"?"employer":"job_seeker";
+  if(!TOK()||ROLE()!==want){
+   var le=$("#liError");le.style.color="";le.textContent=TOK()?"That page is for "+(want==="employer"?"employer":"job seeker")+" accounts. Log in with the right account.":"Please log in to open your dashboard.";
+   go("#login");return;
+  }
+  if(want==="job_seeker"&&SRV)refreshMy();
+ }
+ _route();
+};
+
+/* Jobs, stats and the employer's applications from the server */
+function mapApp(a){return Object.assign({},a,{d:new Date(a.ts).toLocaleDateString(document.documentElement.lang)})}
+async function loadSrv(force){
+ try{var d=await api("GET","/api/jobs");cloudJobs=d.jobs||[]}catch(e){setMode("err")}
+ try{SS=await api("GET","/api/stats")}catch(e){}
+ if(TOK()&&ROLE()==="employer"){
+  try{
+   var m=await api("GET","/api/employer/jobs");mine={};(m.jobs||[]).forEach(function(j){mine[j.id]=1});
+   var a=await api("GET","/api/employer/applications");empApps=(a.applications||[]).map(mapApp);
+  }catch(e){if(e.status===401||e.status===403){clearSession();return}}
+ }
+ var sig=JSON.stringify([cloudJobs.length,cloudJobs[0]&&cloudJobs[0].id,empApps.map(function(x){return x.id+x.s+(x.note||"")}),SS&&SS.applications,SS&&SS.decisions]);
+ var box=$("#applist");
+ if(!force&&sig===lastSig)return;
+ if(!force&&box&&box.contains(document.activeElement)){renderJobs();return}
+ lastSig=sig;renderJobs();renderApps();
+}
+connect=async function(){
+ setMode("wait");
+ try{
+  var r=await fetch(RSG_API_BASE+"/api/health");if(!r.ok)throw 0;
+  SRV=true;DB={server:true};UID="srv";ISADMIN=false;CANW=true;
+  MSG.on=["Accounts, jobs and applications are saved on this site\u2019s server.","Jobs are saved on this site\u2019s server and are visible to everyone. New postings and applications appear within about 30 seconds."];
+  setMode("on");
+  if(TOK()){try{var me=await api("GET","/api/auth/me");localStorage.setItem("rsg-role",me.user.role);localStorage.setItem("rsg-name",me.user.name||"")}catch(e){if(e.status===401)clearSession()}}
+  authUi();await loadSrv(true);setInterval(function(){loadSrv(false)},30000);route();
+ }catch(e){
+  SRV=false;DB=null;
+  MSG.off=["Preview only: "+whyOff()+" Accounts, jobs and applications stay in this browser.","Preview mode: "+whyOff()+" Jobs and applications are saved only in this browser."];
+  setMode("off");authUi();
+ }
+};
+var _stats=stats;
+stats=function(){var s=_stats();if(SRV&&SS){s.apps=SS.applications;s.dec=SS.decisions}return s};
+canRm=function(j){return SRV&&!!mine[j.id]};
+stOf=function(id){var a=empApps.filter(function(x){return x.id===id})[0];return a?a.s:"Received"};
+/* ===== Supabase mode =====
+   Used when window.RSG_SUPABASE = {url, anonKey} is filled in at the top of this file.
+   Every call the page already makes (api(...)) is translated into Supabase Auth, tables, RPC and Storage. */
+var SB=false,sbc=null;
+function sbErr(e,fallback,status){var er=new Error((e&&e.message)||fallback||"Request failed. Please try again.");er.status=status||(e&&e.status)||400;return er}
+async function sbSession(){var r=await sbc.auth.getSession();return r.data&&r.data.session}
+async function sbProfile(uid){
+ var r=await sbc.from("profiles").select("role,name,country,org").eq("id",uid).maybeSingle();
+ if(r.error)throw sbErr(r.error);
+ if(!r.data)throw sbErr(null,"Your account profile was not found. Please contact the administrator.",403);
+ return r.data;
+}
+function sbUser(p){return{role:p.role,name:p.name,org:p.org&&p.org.name?p.org:null}}
+async function sbMagicOk(file,ext){
+ var h=new Uint8Array(await file.slice(0,4).arrayBuffer()),x=Array.prototype.map.call(h,function(b){return("0"+b.toString(16)).slice(-2)}).join("");
+ if(ext==="pdf")return x==="25504446";
+ if(ext==="doc")return x==="d0cf11e0";
+ return x.slice(0,4)==="504b";
+}
+var SB_MIME={pdf:"application/pdf",doc:"application/msword",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"};
+async function sbApi(method,path,body){
+ var u=path.split("?")[0],q=new URLSearchParams(path.split("?")[1]||""),b=body||{},r,ses;
+ if(method==="POST"&&u==="/api/auth/register"){
+  r=await sbc.auth.signUp({email:String(b.email||"").trim().toLowerCase(),password:b.password,options:{data:{name:b.name,role:b.role,country:b.country,org:b.org||null}}});
+  if(r.error){if(/already|registered/i.test(r.error.message))throw sbErr(null,"An account with this email already exists. Please log in.",409);throw sbErr(r.error,"Could not create the account.")}
+  if(r.data.user&&r.data.user.identities&&!r.data.user.identities.length)throw sbErr(null,"An account with this email already exists. Please log in.",409);
+  var needsConfirm=!r.data.session;
+  if(r.data.session)await sbc.auth.signOut(); // registration never signs the person in: they log in next
+  return{ok:true,confirm:needsConfirm};
+ }
+ if(method==="POST"&&u==="/api/auth/login"){
+  r=await sbc.auth.signInWithPassword({email:String(b.email||"").trim().toLowerCase(),password:b.password});
+  if(r.error){if(/confirm/i.test(r.error.message))throw sbErr(null,"Please confirm your email address first (check your inbox), then log in.",401);throw sbErr(null,"Incorrect email or password.",401)}
+  return{token:r.data.session.access_token,user:sbUser(await sbProfile(r.data.user.id))};
+ }
+ if(method==="GET"&&u==="/api/auth/me"){
+  ses=await sbSession();if(!ses)throw sbErr(null,"Please sign in again.",401);
+  return{user:sbUser(await sbProfile(ses.user.id))};
+ }
+ if(method==="GET"&&u==="/api/jobs"){
+  r=await sbc.from("jobs").select("*").order("ts",{ascending:false});
+  if(r.error)throw sbErr(r.error);return{jobs:r.data||[]};
+ }
+ if(method==="GET"&&u==="/api/stats"){
+  r=await sbc.rpc("rsg_stats");if(r.error)throw sbErr(r.error);return r.data;
+ }
+ if(method==="GET"&&u==="/api/employer/jobs"){
+  ses=await sbSession();if(!ses)throw sbErr(null,"Please sign in again.",401);
+  r=await sbc.from("jobs").select("*").eq("owner",ses.user.id).order("ts",{ascending:false});
+  if(r.error)throw sbErr(r.error);return{jobs:r.data||[]};
+ }
+ if(method==="POST"&&u==="/api/jobs"){
+  ses=await sbSession();if(!ses)throw sbErr(null,"Please sign in again.",401);
+  var row={};["t","o","ty","c","m","k","cur","amt","amx","pt","per","d","q","sq","s","x"].forEach(function(k){if(b[k]!==undefined)row[k]=b[k]});
+  r=await sbc.from("jobs").insert(row);
+  if(r.error)throw sbErr(r.error,"Could not publish the job.",r.error.code==="42501"?403:400);
+  return{ok:true};
+ }
+ var m=/^\/api\/jobs\/([^/]+)$/.exec(u);
+ if(method==="DELETE"&&m){
+  r=await sbc.from("jobs").delete().eq("id",decodeURIComponent(m[1]));
+  if(r.error)throw sbErr(r.error);return{ok:true};
+ }
+ if(method==="GET"&&u==="/api/employer/applications"){
+  ses=await sbSession();if(!ses)throw sbErr(null,"Please sign in again.",401);
+  r=await sbc.from("applications").select("*").order("ts",{ascending:false});
+  if(r.error)throw sbErr(r.error);return{applications:r.data||[]};
+ }
+ m=/^\/api\/employer\/applications\/([^/]+)$/.exec(u);
+ if(method==="PATCH"&&m){
+  if(["Received","Shortlisted","Interview","Accepted","Rejected"].indexOf(b.status)<0)throw sbErr(null,"Choose a valid decision.",400);
+  r=await sbc.from("applications").update({s:b.status,note:String(b.note||"").slice(0,1000),decided_at:Date.now()}).eq("id",decodeURIComponent(m[1]));
+  if(r.error)throw sbErr(r.error,"Could not save the decision.");
+  return{ok:true,notified:false,reason:"The applicant is not emailed automatically on this setup. They can see the update with their reference number."};
+ }
+ if(method==="GET"&&u==="/api/applications/status"){
+  r=await sbc.rpc("rsg_application_status",{p_ref:q.get("ref")||"",p_email:q.get("email")||""});
+  if(r.error)throw sbErr(r.error);
+  if(!r.data)throw sbErr(null,"No application matches that reference.",404);
+  return r.data;
+ }
+ if(method==="POST"&&u==="/api/applications"){
+  var n=String(b.n||"").trim(),e=String(b.e||"").trim().toLowerCase(),msg=String(b.m||"").trim(),cv=b.cv||{},f=b.f||{};
+  if(n.length<2)throw sbErr(null,"Enter your full name.");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))throw sbErr(null,"Enter a valid email address.");
+  if(msg.length<30)throw sbErr(null,"Write a cover letter of at least 30 characters.");
+  if((f.ch==="sms"||f.ch==="both")&&!f.ph)throw sbErr(null,"Enter a phone number to receive SMS.");
+  var file=cv.file,ext=String((cv.name||"").split(".").pop()).toLowerCase();
+  if(!file||!SB_MIME[ext])throw sbErr(null,"Attach your CV as a PDF or Word file.");
+  if(file.size>5*1024*1024||!file.size)throw sbErr(null,"The CV must be 5 MB or smaller.");
+  if(!(await sbMagicOk(file,ext)))throw sbErr(null,"The CV file does not look like a real "+ext.toUpperCase()+" file.");
+  var id=(crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16)}));
+  var ra=new Uint8Array(3);crypto.getRandomValues(ra);
+  var ref="RSG-"+Array.prototype.map.call(ra,function(x){return("0"+x.toString(16)).slice(-2)}).join("").toUpperCase();
+  var path=id+"/cv."+ext;
+  var up=await sbc.storage.from("cvs").upload(path,file,{contentType:SB_MIME[ext],upsert:false});
+  if(up.error)throw sbErr(up.error,"The CV could not be uploaded.");
+  var cleanF={};Object.keys(f).slice(0,30).forEach(function(k){if(/^[a-z]{1,8}$/.test(k)&&typeof f[k]==="string")cleanF[k]=f[k].trim().slice(0,2000)});
+  r=await sbc.from("applications").insert({id:id,ref:ref,ts:Date.now(),jid:b.jobId,n:n.slice(0,120),e:e,m:msg.slice(0,8000),f:cleanF,cv:{name:String(cv.name).replace(/[^\w.\- ()]/g,"_").slice(0,200),size:file.size,ext:ext,path:path}});
+  if(r.error)throw sbErr(r.error,"Could not send your application.");
+  return{ok:true,ref:ref};
+ }
+ throw sbErr(null,"Unsupported request.",404);
+}
+var _apiHttp=api;
+api=function(method,path,body){return SB?sbApi(method,path,body):_apiHttp(method,path,body)};
+rsgApi=function(path,payload){return SB?sbApi("POST",path,payload):(SRV?rsgRemote(path,payload):ACCT_READY.then(function(){return rsgLocal(path,payload)}))};
+var _logoutHttp=rsgLogout;
+rsgLogout=function(){if(SB&&sbc){try{sbc.auth.signOut()}catch(e){}}_logoutHttp()};
+
+var _connectHttp=connect;
+connect=async function(){
+ var cfg=window.RSG_SUPABASE||{};
+ if(!(cfg.url&&cfg.anonKey&&window.supabase&&window.supabase.createClient))return _connectHttp();
+ setMode("wait");
+ try{
+  sbc=window.supabase.createClient(cfg.url,cfg.anonKey);
+  SB=true;SRV=true;DB={supabase:true};UID="sb";ISADMIN=false;CANW=true;
+  MSG.on=["Accounts, jobs and applications are saved in this site\u2019s Supabase project.","Jobs are saved in this site\u2019s Supabase project and are visible to everyone. New postings and applications appear within about 30 seconds."];
+  setMode("on");
+  var ses=await sbSession();
+  if(ses){var pr=await sbProfile(ses.user.id);try{localStorage.setItem("rsg-token",ses.access_token);localStorage.setItem("rsg-role",pr.role);localStorage.setItem("rsg-name",pr.name||"");localStorage.setItem("rsg-email",ses.user.email||"")}catch(x){}}
+  else if(TOK())clearSession();
+  authUi();await loadSrv(true);setInterval(function(){loadSrv(false)},30000);route();
+  /* Live updates: refresh as soon as anyone posts/removes a job or applies (polling above stays as a fallback) */
+  try{
+   var rtT=null,rtGo=function(){clearTimeout(rtT);rtT=setTimeout(function(){loadSrv(false)},400)};
+   ["jobs","applications"].forEach(function(t){sbc.channel("rsg-"+t).on("postgres_changes",{event:"*",schema:"public",table:t},rtGo).subscribe()});
+   sbc.auth.onAuthStateChange(function(ev){if(ev==="SIGNED_OUT")rtGo()});
+   setInterval(function(){if(ROLE()==="job_seeker"&&curHash()==="#applicant"&&myTrack.length)refreshMy()},30000);
+  }catch(x){}
+ }catch(e){
+  SB=false;SRV=false;DB=null;
+  MSG.off=["Preview only: "+whyOff()+" Accounts, jobs and applications stay in this browser.","Preview mode: "+whyOff()+" Jobs and applications are saved only in this browser."];
+  setMode("off");authUi();
+ }
+};
+
+/* Post / remove a job */
+submitJob=async function(nj,form,er){
+ er.style.color="";
+ if(!SRV){posted.unshift(nj);sv2("rsg-jobs",posted);renderJobs();form.reset();setDates();er.style.color="var(--em)";er.textContent="Not published online: "+whyOff();return}
+ er.textContent="Publishing\u2026";
+ try{
+  var b={};["t","o","ty","c","m","k","cur","amt","amx","pt","per","d","q","sq","s","x"].forEach(function(k){b[k]=nj[k]});
+  await api("POST","/api/jobs",b);
+  form.reset();setDates();payUi();await loadSrv(true);
+  er.style.color="var(--em)";er.textContent="Job published. Applications will appear below.";
+ }catch(x){
+  if(x.status===401||x.status===403){clearSession();er.textContent="Please log in with an employer account to post jobs.";go("#login");return}
+  er.textContent=x.message||"Could not publish the job.";
+ }
+};
+rmJob=async function(b){
+ if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Click again to remove";return}
+ b.disabled=true;
+ try{await api("DELETE","/api/jobs/"+encodeURIComponent(b.dataset.r));await loadSrv(true)}
+ catch(x){b.disabled=false;b.textContent="Could not remove. Try again."}
+};
+
+/* Apply (no account needed): CV is uploaded to the server */
+function fileB64(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1]||"")};r.onerror=function(){rej(new Error("The CV could not be read."))};r.readAsDataURL(file)})}
+submitApp=async function(ap,j,form,er){
+ er.style.color="";
+ if(!SRV){apps.unshift(ap);sv2("rsg-apps",apps);renderApps();form.reset();er.style.color="var(--em)";er.textContent="Not sent online: "+whyOff();return}
+ var file=$("#acv").files[0];
+ if(!file){er.textContent="Attach your CV as a PDF or Word file.";return}
+ if(file.size>5*1024*1024){er.textContent="The CV must be 5 MB or smaller.";return}
+ er.textContent="Sending your application\u2026";
+ try{
+  var f=Object.assign({},ap.f,{ch:$("#ach").value});
+  var out=await api("POST","/api/applications",{jobId:j.id,n:ap.n,e:ap.e,m:ap.m,f:f,cv:SB?{name:file.name,file:file}:{name:file.name,data:await fileB64(file)}});
+  myTrack.unshift({ref:out.ref,e:ap.e,jt:ap.jt,ts:ap.ts,d:ap.d,s:"Received",note:""});sv2("rsg-myapps",myTrack);
+  form.reset();$("#applycard").hidden=true;SS=null;loadSrv(true);
+  er.style.color="var(--em)";er.textContent="Application sent. Your reference number is "+out.ref+". Keep it to check your status.";
+  var n=$("#notif");n.hidden=false;n.textContent="Application sent for \u201c"+ap.jt+"\u201d. Reference: "+out.ref+". Keep it to check your status.";window.scrollTo(0,0);
+ }catch(x){er.textContent=x.message||"Could not send your application."}
+};
+
+/* Employer decisions, CV download, and the job seeker's status list */
+sendDecision=async function(id){
+ var a=empApps.filter(function(x){return x.id===id})[0];if(!a)return;
+ var d=drafts[id]||{},st=d.s||a.s||"Received",note=(d.n!==undefined?d.n:a.note||"").trim();
+ flash[id]="Saving\u2026";renderApps();
+ try{
+  var r=await api("PATCH","/api/employer/applications/"+encodeURIComponent(id),{status:st,note:note});
+  a.s=st;a.note=note;delete drafts[id];
+  flash[id]=r.notified?"Decision saved and the applicant was notified.":"Decision saved. "+(r.reason||"");
+  SS=null;
+ }catch(x){flash[id]=x.message||"Could not save. Try again."}
+ renderApps();
+};
+var _appCard=appCard;
+appCard=function(a){
+ var h=_appCard(a);
+ if(!SRV||!a.cv)return h;
+ return h.replace(/<\/div>$/,'<div class="row" style="margin-top:10px"><button class="btn alt" type="button" data-cv="'+esc(a.id)+'">Download CV ('+esc(a.cv.ext.toUpperCase())+')</button></div></div>');
+};
+$("#applist").addEventListener("click",async function(e){
+ var b=e.target.closest("button");if(!b||!b.dataset.cv)return;
+ b.disabled=true;
+ try{
+  var bl,fname="cv";
+  if(SB){
+   var ap0=empApps.filter(function(x){return x.id===b.dataset.cv})[0];
+   var dl=await sbc.storage.from("cvs").download(ap0.cv.path);if(dl.error)throw dl.error;
+   bl=dl.data;fname="cv-"+ap0.ref+"."+ap0.cv.ext;
+  }else{
+   var r=await fetch(RSG_API_BASE+"/api/employer/applications/"+encodeURIComponent(b.dataset.cv)+"/cv",{headers:{Authorization:"Bearer "+TOK()}});
+   if(!r.ok)throw new Error();
+   bl=await r.blob();var mm=/filename="([^"]+)"/.exec(r.headers.get("Content-Disposition")||"");if(mm)fname=mm[1];
+  }
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(bl);a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+ }catch(x){b.textContent="CV unavailable"}
+ b.disabled=false;
+});
+async function refreshMy(){
+ for(var i=0;i<Math.min(myTrack.length,20);i++){
+  var t=myTrack[i];
+  try{var r=await api("GET","/api/applications/status?ref="+encodeURIComponent(t.ref)+"&email="+encodeURIComponent(t.e));t.s=r.status;t.note=r.note||""}catch(x){}
+ }
+ sv2("rsg-myapps",myTrack);renderApps();
+}
+var _renderApps=renderApps;
+renderApps=function(){
+ if(!SRV){_renderApps();return}
+ refreshLive();
+ $("#applist").innerHTML=empApps.length?empApps.map(appCard).join(""):"<p>No applications to your jobs yet. They appear here when someone applies.</p>";
+ $("#mylist").innerHTML=myTrack.length?myTrack.map(function(m){
+  var done=m.s&&m.s!=="Received";
+  return '<div class="card"><h3>'+esc(m.jt)+'</h3><p style="color:var(--mu);margin-bottom:6px">Applied '+esc(m.d||"")+' \u00b7 Reference '+esc(m.ref)+'</p><p><span class="badge'+(done?" ok":"")+'">Status: '+esc(m.s||"Received")+'</span></p>'+(m.note?'<p>'+esc(m.note)+'</p>':'')+'</div>';
+ }).join(""):"<p>No applications from this browser yet. When you apply, your reference number is saved here so you can follow the status.</p>";
+};
+
+var _setLang=setLang;
+setLang=function(l){_setLang(l);var h=document.querySelector(".hero h1");if(h&&/Your future/.test(h.textContent)){var t=h.textContent;h.textContent="";var i=t.indexOf("Your future");h.append(t.slice(0,i));var sp=document.createElement("span");sp.className="acc";sp.textContent="Your future";h.append(sp,t.slice(i+11))}};
+/* Explicit JavaScript navigation: every #link button/anchor calls go() directly (no reliance on browser hash behaviour) */
+function bindNav(root){
+ (root||document).querySelectorAll('a[href^="#"]').forEach(function(a){
+  var h=a.getAttribute("href");if(h.length<2||h==="#main"||a.__nav)return;a.__nav=1;
+  a.addEventListener("click",function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();go(h)});
+ });
+}
+var _authUi=authUi;
+authUi=function(){_authUi();bindNav($("#authBox"))};
+bindNav();authUi();
+var ACCT_READY=(async function(){
+ try{
+  if(!window.claude||!claude.use)return;
+  var us=await claude.use("user"),db=await claude.use("db");if(!us||!db)return;
+  var id=await us.id();if(!id)return;
+  var ref=db.doc("data/users/"+id+"/rsg-accts"),sn=await ref.get(),cloud=sn.exists?((sn.data()||{}).a||{}):{},loc={};
+  try{loc=JSON.parse(localStorage.getItem("rsg-accts")||"{}")}catch(e){}
+  var m=Object.assign({},cloud,loc);
+  try{localStorage.setItem("rsg-accts",JSON.stringify(m))}catch(e){}
+  if(JSON.stringify(m)!==JSON.stringify(cloud))await ref.set({a:m});
+  window.__acctPush=function(){try{var a={};try{a=JSON.parse(localStorage.getItem("rsg-accts")||"{}")}catch(e){}ref.set({a:a}).catch(function(){})}catch(e){}};
+ }catch(e){}
+})();
+setDates();renderJobs();renderApps();connect();
+var _day=dstr(0);setInterval(function(){if(dstr(0)!==_day){_day=dstr(0);renderJobs()}},60000);
+window.addEventListener("hashchange",function(){window.__h=undefined;route()});
+kpis();list();detail();route();
+var sv="en";try{sv=localStorage.getItem("rsg-lang")||"en"}catch(e){}
+if(!T[sv])sv="en";setLang(sv);
+
+/* On-page setup: open index.html?setup, paste the Supabase URL and anon key, Save. Stored in this browser only. */
+(function(){
+ if(!/[?&]setup\b/.test(location.search))return;
+ var cur={};try{cur=JSON.parse(localStorage.getItem("rsg-supabase")||"{}")||{}}catch(e){}
+ var d=document.createElement("div");
+ d.style.cssText="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px";
+ d.innerHTML='<div class="card" role="dialog" aria-label="Connect Supabase" style="max-width:520px;width:100%"><h3>Connect Supabase</h3><p>Paste the values from Supabase &gt; Project Settings &gt; API. Use the <strong>anon public</strong> key, never the service_role key.</p><label for="sbU">Project URL</label><input id="sbU" placeholder="https://xxxx.supabase.co" autocomplete="off"><label for="sbK">anon public key</label><input id="sbK" placeholder="eyJ..." autocomplete="off"><p class="err" id="sbE"></p><div class="row"><button class="btn" type="button" id="sbS">Save and connect</button><button class="btn alt" type="button" id="sbC">Cancel</button></div></div>';
+ document.body.appendChild(d);
+ d.querySelector("#sbU").value=cur.url||"";d.querySelector("#sbK").value=cur.anonKey||"";
+ function leave(){location.replace(location.pathname+location.hash)}
+ d.querySelector("#sbC").onclick=leave;
+ d.querySelector("#sbS").onclick=function(){
+  var u=d.querySelector("#sbU").value.trim().replace(/\/+$/,""),k=d.querySelector("#sbK").value.trim(),er=d.querySelector("#sbE");
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)$/i.test(u)){er.textContent="The URL should look like https://xxxx.supabase.co";return}
+  if(k.length<40||/service_role/i.test(k)){er.textContent="Paste the anon public key (a long code starting with eyJ).";return}
+  try{var p=JSON.parse(atob(k.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));if(p.role&&p.role!=="anon"){er.textContent="That key has the role \u201c"+p.role+"\u201d. Use the anon public key only.";return}}catch(e){}
+  try{localStorage.setItem("rsg-supabase",JSON.stringify({url:u,anonKey:k}))}catch(e){er.textContent="This browser blocked saving. Put the values in config.js instead.";return}
+  leave();
+ };
+})();
+</script>
+
+<script>
+(function(){
+var CLD=false,reqs=[],ups=[],upDec={},scanPg={},A=null;
+function G(i){return $("#"+i)}
+async function assetsApi(){if(!A)A=await claude.use("assets");if(!A)throw new Error("Document storage is not available for your access level.");return A}
+async function aesKey(){return CR.generateKey({name:"AES-GCM",length:256},true,["encrypt","decrypt"])}
+async function okFile(f){
+ var ext=(f.name.split(".").pop()||"").toLowerCase(),AL={pdf:1,doc:1,docx:1,jpg:1,jpeg:1,png:1,webp:1};
+ if(!AL[ext]||!f.size)throw new Error("This file type is not allowed. Upload a PDF, Word document or image.");
+ var h=Array.prototype.map.call(new Uint8Array(await f.slice(0,12).arrayBuffer()),function(b){return("0"+b.toString(16)).slice(-2)}).join("");
+ var good=ext==="pdf"?h.indexOf("25504446")===0:ext==="doc"?h.indexOf("d0cf11e0")===0:ext==="docx"?h.indexOf("504b")===0:(ext==="jpg"||ext==="jpeg")?h.indexOf("ffd8ff")===0:ext==="png"?h.indexOf("89504e47")===0:(h.indexOf("52494646")===0&&h.slice(16,24)==="57454250");
+ if(!good)throw new Error("This file does not look like a real "+ext.toUpperCase()+" file. Upload a different file.");
+}
+async function encUp(file,K){
+ await okFile(file);
+ var a=await assetsApi(),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await CR.encrypt({name:"AES-GCM",iv:iv},K,await file.arrayBuffer());
+ var r=await a.upload(new Blob([JSON.stringify({iv:b64(iv),ct:b64(ct)})],{type:"text/plain"}));
+ return{id:r.id,name:file.name,size:file.size,type:file.type||"application/octet-stream"};
+}
+async function getFile(m,kf){
+ var j=await (await fetch("/_blob/"+m.id)).json(),K=await CR.importKey("raw",unb64(kf),"AES-GCM",false,["decrypt"]);
+ return new Blob([await CR.decrypt({name:"AES-GCM",iv:unb64(j.iv)},K,unb64(j.ct))],{type:m.type});
+}
+async function saveFile(m,kf){var d=await claude.use("downloads");if(!d)throw new Error("Downloads are not available.");await d.save({filename:String(m.name).replace(/[^\w.\- ()]/g,"_").slice(0,120)||"document",data:await getFile(m,kf)})}
+async function setItem(path,id,val){var ref=DB.doc(path),sn=await ref.get(),it=Object.assign({},sn.exists?(sn.data()||{}).items:{});if(val===null)delete it[id];else it[id]=val;await ref.set({items:it})}
+
+/* ---------- scan to PDF ---------- */
+async function scanPdf(files){
+ var pgs=[],i,k;
+ for(i=0;i<files.length;i++){
+  var bm=await createImageBitmap(files[i]),s=Math.min(1,1700/Math.max(bm.width,bm.height)),w=Math.round(bm.width*s),h=Math.round(bm.height*s),c=document.createElement("canvas");
+  c.width=w;c.height=h;var x=c.getContext("2d");x.drawImage(bm,0,0,w,h);
+  var d=x.getImageData(0,0,w,h),p=d.data;
+  for(k=0;k<p.length;k+=4){var g=.299*p[k]+.587*p[k+1]+.114*p[k+2];g=Math.max(0,Math.min(255,(g-90)*1.45+20));p[k]=p[k+1]=p[k+2]=g}
+  x.putImageData(d,0,0);
+  var bl=await new Promise(function(r){c.toBlob(r,"image/jpeg",.8)});
+  pgs.push({w:w,h:h,b:new Uint8Array(await bl.arrayBuffer())});
+ }
+ var parts=[],off=0,xr=[],n=pgs.length,kids=[],te=new TextEncoder();
+ function add(u){parts.push(u);off+=u.length}function S(t){add(te.encode(t))}
+ function obj(id,fn){xr[id]=off;S(id+" 0 obj\n");fn();S("\nendobj\n")}
+ S("%PDF-1.4\n");
+ for(i=0;i<n;i++)kids.push((5+3*i)+" 0 R");
+ obj(1,function(){S("<<\/Type/Catalog/Pages 2 0 R>>")});
+ obj(2,function(){S("<<\/Type/Pages/Kids["+kids.join(" ")+"]/Count "+n+">>")});
+ pgs.forEach(function(g,i){
+  var im=3+3*i,ct=4+3*i,pg=5+3*i,cs="q "+g.w+" 0 0 "+g.h+" 0 0 cm /I Do Q";
+  obj(im,function(){S("<<\/Type/XObject/Subtype/Image/Width "+g.w+"/Height "+g.h+"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length "+g.b.length+">>\nstream\n");add(g.b);S("\nendstream")});
+  obj(ct,function(){S("<<\/Length "+cs.length+">>\nstream\n"+cs+"\nendstream")});
+  obj(pg,function(){S("<<\/Type/Page/Parent 2 0 R/MediaBox[0 0 "+g.w+" "+g.h+"]/Resources<<\/XObject<<\/I "+im+" 0 R>>>>/Contents "+ct+" 0 R>>")});
+ });
+ var tot=3*n+2,xo=off;S("xref\n0 "+(tot+1)+"\n0000000000 65535 f \n");
+ for(k=1;k<=tot;k++)S(("0000000000"+xr[k]).slice(-10)+" 00000 n \n");
+ S("trailer\n<<\/Size "+(tot+1)+"/Root 1 0 R>>\nstartxref\n"+xo+"\n%%EOF");
+ return new Blob(parts,{type:"application/pdf"});
+}
+
+/* ---------- shared backend (jobs, applications, decisions) ---------- */
+var _c0=connect;
+connect=async function(){
+ await _c0();
+ if(SRV||SB)return;
+ try{
+  if(!window.claude||!claude.use)return;
+  var us=await claude.use("user"),db=await claude.use("db");if(!us||!db)return;
+  var id=await us.id();if(!id)return;
+  DB=db;UID=id;CLD=true;ISADMIN=await us.canEdit();CANW=await us.can("data.write");
+  var ok=CANW===false?"ro":"on";setMode(ok);
+  var tm=setTimeout(function(){setMode("err")},10000);
+  DB.collection("jobs").onSnapshot(function(sn){cloudJobs=flat(sn);if(!sn.metadata.fromCache){clearTimeout(tm);setMode(ok)}renderJobs()},function(){clearTimeout(tm);setMode("err")});
+  DB.collection("applications").onSnapshot(function(sn){appsRaw=flat(sn);procEmp()},function(){});
+  DB.collection("decisions").onSnapshot(function(sn){decMap={};sn.docs.forEach(function(d){var it=(d.data()||{}).items||{};Object.keys(it).forEach(function(k){var x=it[k];if(x&&ST.indexOf(x.s)>-1)decMap[k]={s:x.s,ts:x.ts,n:x.n,u:d.id}})});renderApps();decNotes()},function(){});
+  DB.collection("requests").onSnapshot(function(sn){reqs=flat(sn);renderReq();renderApps()},function(){});
+  DB.collection("uploads").onSnapshot(function(sn){ups=flat(sn);renderReq();procUps()},function(){});
+  DB.collection("data/users/"+UID).onSnapshot(function(sn){myMeta=sn.docs.map(function(d){return d.data()}).filter(function(x){return x&&x.kind==="app"}).sort(function(a,b){return(b.ts||0)-(a.ts||0)});decNotes()},function(){});
+ }catch(e){DB=null;CLD=false;setMode("off")}
+};
+var _cr=canRm;canRm=function(j){return CLD?(j.u===UID||ISADMIN):_cr(j)};
+var _rm=rmJob;rmJob=async function(b){
+ if(!CLD)return _rm(b);
+ if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Click again to remove";return}
+ b.disabled=true;
+ try{var j=cloudJobs.filter(function(x){return x.id===b.dataset.r})[0];await setItem("jobs/"+j.u,j.id,null)}
+ catch(x){b.disabled=false;b.textContent="Could not remove. Try again."}
+};
+var _sj=submitJob;submitJob=async function(nj,form,er){
+ if(!CLD)return _sj(nj,form,er);
+ er.style.color="";if(!CR){er.textContent="This browser does not support the secure features needed to post jobs.";return}
+ er.textContent="Publishing\u2026";
+ try{var ek=await loadEK(true);nj.u=UID;nj.pk=ek.pub;await setItem("jobs/"+UID,nj.id,nj);
+  form.reset();setDates();payUi();er.style.color="var(--em)";er.textContent="Job published. It shows on Find jobs until its closing date."}
+ catch(x){er.textContent="Could not publish. Check that you have Contributor access, then try again."}
+};
+var _sa=submitApp;submitApp=async function(ap,j,form,er){
+ if(!CLD)return _sa(ap,j,form,er);
+ er.style.color="";if(!CR){er.textContent="This browser does not support the secure features needed to apply.";return}
+ if(!j.pk||!j.u){er.textContent="This posting cannot receive secure applications. Ask the organization to post it again.";return}
+ var file=$("#acv").files[0];
+ if(file&&file.size>12*1024*1024){er.textContent="The CV must be 12 MB or smaller.";return}
+ er.textContent="Encrypting and sending\u2026";
+ try{
+  var K=await aesKey(),RK=await aesKey(),raw=await CR.exportKey("raw",K),rk=b64(await CR.exportKey("raw",RK));
+  ap.uid=UID;ap.kf=b64(raw);if(file)ap.cv=await encUp(file,K);
+  var enc=await aesEnc(K,Object.assign({},ap,{rk:rk})),wk=await wrapFor(j.pk,raw);
+  await setItem("applications/"+UID,ap.id,{id:ap.id,ts:ap.ts,jid:ap.jid,jt:ap.jt,to:j.u,iv:enc.iv,ct:enc.ct,wk:wk});
+  await DB.doc("data/users/"+UID+"/app_"+ap.id).set({kind:"app",id:ap.id,ts:ap.ts,jid:ap.jid,jt:ap.jt,to:j.u,rk:rk,d:ap.d});
+  form.reset();er.style.color="var(--em)";er.textContent="Application sent directly to "+j.o+". Only this organization can read it. Follow its status under Your applications."}
+ catch(x){er.textContent=(x&&x.message&&/storage|upload/i.test(x.message))?x.message:"Could not send your application. Check that you have Contributor access, then try again."}
+};
+var _sd=sendDecision;sendDecision=async function(id){
+ if(!CLD)return _sd(id);
+ var a=empApps.filter(function(x){return x.id===id})[0];if(!a)return;
+ var d=drafts[id]||{},st=d.s||stOf(id)||"Received",note=(d.n||"").trim();
+ try{
+  var it={s:st,ts:Date.now()};
+  if(note){var k=await CR.importKey("raw",unb64(a.rk),"AES-GCM",false,["encrypt"]);it.n=await aesEnc(k,{t:note})}
+  await setItem("decisions/"+UID,id,it);delete drafts[id];flash[id]="Decision sent to the applicant.";renderApps();
+ }catch(x){flash[id]="Could not send. Try again.";renderApps()}
+};
+
+/* ---------- employer: request and receive documents ---------- */
+async function procUps(){
+ var ek=null;try{ek=await loadEK(false)}catch(x){}
+ if(!ek)return;
+ var mine=ups.filter(function(u){return u.to===UID});
+ for(var i=0;i<mine.length;i++){var u=mine[i];if(!upDec[u.id]){try{upDec[u.id]=await aesDec(await unwrapWith(ek.priv,u.wk),u)}catch(x){}}}
+ renderApps();
+}
+var _ac=appCard;appCard=function(a){
+ var h=_ac(a);if(!CLD)return h;
+ var i=esc(a.id),x='<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px"><strong>Documents<\/strong>';
+ if(a.cv&&a.cv.id)x+='<p style="margin:6px 0"><button class="btn alt" type="button" data-dlcv="'+i+'">Download CV ('+esc(a.cv.name)+')<\/button><\/p>';
+ reqs.filter(function(r){return r.aid===a.id&&r.u===UID}).forEach(function(r){
+  var got=ups.filter(function(u){return u.rid===r.id});
+  x+='<p style="margin:6px 0">'+esc(r.l)+': ';
+  if(!got.length)x+='<span class="badge">Waiting for applicant<\/span>';
+  got.forEach(function(u){var m=upDec[u.id];x+=m?'<button class="btn alt" type="button" data-dlup="'+esc(u.id)+'">Download '+esc(m.name)+'<\/button> ':'<span class="badge">Received<\/span> '});
+  x+='<\/p>';
+ });
+ x+='<label for="rq'+i+'">Ask the applicant for a document<\/label><div class="row"><input id="rq'+i+'" placeholder="For example: passport copy, nursing licence" style="flex:1;min-width:200px"><button class="btn" type="button" data-rq="'+i+'">Request<\/button><\/div><\/div>';
+ return h.replace(/<\/div>$/,x+"<\/div>");
+};
+G("applist").addEventListener("click",async function(e){
+ var b=e.target.closest("button");if(!b||!CLD)return;
+ try{
+  if(b.dataset.rq){
+   var a=empApps.filter(function(z){return z.id===b.dataset.rq})[0],inp=G("rq"+b.dataset.rq),l=inp.value.trim();
+   if(!a||!a.uid){b.textContent="Applicant not reachable";return}
+   if(l.length<3){inp.focus();return}
+   b.disabled=true;var ek=await loadEK(true);
+   await setItem("requests/"+UID,"r"+Date.now(),{id:"r"+Date.now(),aid:a.id,to:a.uid,jt:a.jt,l:l.slice(0,120),ts:Date.now(),pk:ek.pub});
+   inp.value="";b.disabled=false;b.textContent="Requested \u2713";
+  }else if(b.dataset.dlcv){
+   var c=empApps.filter(function(z){return z.id===b.dataset.dlcv})[0];await saveFile(c.cv,c.kf);
+  }else if(b.dataset.dlup){
+   var m=upDec[b.dataset.dlup];await saveFile({id:m.assetId,name:m.name,type:m.type},m.kf);
+  }
+ }catch(x){b.disabled=false;b.textContent="Could not complete. Try again."}
+});
+
+/* ---------- applicant: upload or scan what employers ask for ---------- */
+var ml=G("mylist"),box=document.createElement("div");box.id="docreq";ml.parentNode.insertBefore(box,ml);
+function renderReq(){
+ if(!CLD){box.innerHTML="";return}
+ var mine=reqs.filter(function(r){return r.to===UID});
+ box.innerHTML=mine.length?'<h3 style="margin-top:24px">Documents employers asked for<\/h3>'+mine.map(function(r){
+  var i=esc(r.id),got=ups.filter(function(u){return u.rid===r.id}).length,n=(scanPg[r.id]||[]).length;
+  return '<div class="card" style="margin-bottom:12px"><h3>'+esc(r.l)+'<\/h3><p style="color:var(--mu);margin-bottom:8px">Requested for: '+esc(r.jt)+' \u00b7 '+(got?'<span class="badge ok">Sent ('+got+')<\/span>':'<span class="badge">Not sent yet<\/span>')+'<\/p>'
+  +'<div class="row"><label class="btn" style="margin:0;cursor:pointer">Upload file<input type="file" accept=".pdf,.doc,.docx,image/*" data-up="'+i+'" hidden><\/label>'
+  +'<label class="btn alt" style="margin:0;cursor:pointer">Scan document<input type="file" accept="image/*" capture="environment" data-sc="'+i+'" hidden><\/label>'
+  +(n?'<button class="btn" type="button" data-sendscan="'+i+'">Send scan ('+n+' page'+(n>1?"s":"")+')<\/button><button class="btn alt" type="button" data-clr="'+i+'">Clear<\/button>':'')+'<\/div>'
+  +'<p class="err" id="rm'+i+'" role="status"><\/p><\/div>';
+ }).join(""):"";
+}
+function msg(id,t,ok){var m=G("rm"+id);if(m){m.style.color=ok?"var(--em)":"";m.textContent=t}}
+async function sendDoc(rid,file){
+ var r=reqs.filter(function(x){return x.id===rid})[0];if(!r)return;
+ if(file.size>12*1024*1024){msg(rid,"Files must be 12 MB or smaller.");return}
+ msg(rid,"Encrypting and uploading\u2026",true);
+ try{
+  var K=await aesKey(),raw=await CR.exportKey("raw",K),att=await encUp(file,K);
+  var meta={name:file.name,type:att.type,size:file.size,assetId:att.id,kf:b64(raw),aid:r.aid,rid:rid,l:r.l},enc=await aesEnc(K,meta),wk=await wrapFor(r.pk,raw),id="u"+Date.now();
+  await setItem("uploads/"+UID,id,{id:id,ts:Date.now(),rid:rid,aid:r.aid,to:r.u,iv:enc.iv,ct:enc.ct,wk:wk});
+  delete scanPg[rid];renderReq();msg(rid,"Sent. Only this employer can open it.",true);
+ }catch(x){msg(rid,x&&x.message&&/storage|not available|allowed|real/i.test(x.message)?x.message:"Could not send. Check your connection and try again.")}
+}
+box.addEventListener("change",async function(e){
+ var t=e.target;if(!t.files||!t.files[0])return;
+ if(t.dataset.up){await sendDoc(t.dataset.up,t.files[0])}
+ else if(t.dataset.sc){var id=t.dataset.sc;(scanPg[id]=scanPg[id]||[]).push(t.files[0]);renderReq();msg(id,"Page added. Scan another page or press Send scan.",true)}
+ t.value="";
+});
+box.addEventListener("click",async function(e){
+ var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.clr){delete scanPg[b.dataset.clr];renderReq()}
+ if(b.dataset.sendscan){
+  var id=b.dataset.sendscan,r=reqs.filter(function(x){return x.id===id})[0];b.disabled=true;msg(id,"Making your PDF\u2026",true);
+  try{var pdf=await scanPdf(scanPg[id]);await sendDoc(id,new File([pdf],"scan-"+r.l.replace(/[^\w]+/g,"-").slice(0,40)+".pdf",{type:"application/pdf"}))}
+  catch(x){b.disabled=false;msg(id,"Could not read the photo. Try scanning again in good light.")}
+ }
+});
+var _lo=rsgLogout;rsgLogout=function(){
+ try{localStorage.removeItem("rsg-email")}catch(e){}
+ _lo();
+ ["liEmail","liPass"].forEach(function(i){var f=G(i);if(f)f.value=""});
+};
+authUi();
+})();
+</script>
+<script>
+(function(){
+function ld0(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function sv0(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var COMMON=["password","12345678","123456789","1234567890","qwertyuiop","iloveyou","11111111","password1","welcome123","abc12345"];
+/* Password policy and login lockout */
+var _ra=rsgApi;
+rsgApi=function(path,payload){
+ if(path==="/api/auth/register"){
+  var pw=String((payload&&payload.password)||""),loc=String((payload&&payload.email)||"").toLowerCase().split("@")[0],msg=null;
+  if(pw.length<10)msg="Use a password of at least 10 characters.";
+  else if(!/[A-Za-z]/.test(pw)||!/\d/.test(pw))msg="Include both letters and numbers in your password.";
+  else if(COMMON.indexOf(pw.toLowerCase())>-1||(loc.length>2&&pw.toLowerCase().indexOf(loc)>-1))msg="Choose a password that is not common and does not contain your email name.";
+  if(msg)return Promise.reject(new Error(msg));
+ }
+ if(path==="/api/auth/login"){
+  var L=ld0("rsg-lock")||{n:0,u:0};
+  if(L.u>Date.now())return Promise.reject(new Error("Too many attempts. Try again in "+Math.ceil((L.u-Date.now())/60000)+" minute(s)."));
+  return _ra(path,payload).then(function(r){sv0("rsg-lock",{n:0,u:0});return r},function(e){
+   var n=(L.n||0)+1,u=n>=5?Date.now()+Math.min(60,Math.pow(2,n-5))*60000:0;sv0("rsg-lock",{n:n,u:u});throw e});
+ }
+ return _ra(path,payload);
+};
+/* Sessions end after 30 days without activity, and logging out in one tab logs out every tab */
+function touch(){try{localStorage.setItem("rsg-last",String(Date.now()))}catch(e){}}
+try{var t=+localStorage.getItem("rsg-last")||0;if(TOK()&&t&&Date.now()-t>30*864e5){try{localStorage.removeItem("rsg-email")}catch(e){}clearSession()}}catch(e){}
+touch();
+["click","keydown","touchstart"].forEach(function(ev){var c=0;addEventListener(ev,function(){var n=Date.now();if(n-c>6e4){c=n;touch()}},{passive:true})});
+addEventListener("storage",function(e){if(e.key==="rsg-token"&&!e.newValue){clearSession();go("#home")}});
+/* Input limits, password-manager hints, no referrer leakage */
+document.querySelectorAll("input:not([type=file]):not([type=checkbox]):not([type=date]):not([type=number])").forEach(function(i){if(i.maxLength<0)i.maxLength=200;if(i.type==="password"&&i.id!=="liPass")i.setAttribute("autocomplete","new-password")});
+document.querySelectorAll("textarea").forEach(function(x){if(x.maxLength<0)x.maxLength=4000});
+var m=document.createElement("meta");m.name="referrer";m.content="no-referrer";document.head.appendChild(m);
+})();
+(function(){
+ var b=document.getElementById("liClaude");if(!b)return;
+ try{claude.use("user").then(function(u){if(!u)b.parentNode.hidden=true}).catch(function(){b.parentNode.hidden=true})}catch(e){b.parentNode.hidden=true}
+ b.addEventListener("click",async function(){
+  var er=document.getElementById("liClaudeErr");er.style.color="";er.textContent="";
+  try{
+   var us=window.claude&&claude.use?await claude.use("user"):null;
+   if(!us)throw new Error("This sign-in is only for people signed in to claude.ai who have access to this page.");
+   var me=await us.me(),email=String(me.email||"").trim().toLowerCase();
+   if(!email)throw new Error("Your claude.ai email was not shared. Allow email access and try again.");
+   try{await ACCT_READY}catch(e){}
+   var ac={};try{ac=JSON.parse(localStorage.getItem("rsg-accts")||"{}")}catch(e){}
+   var rl=ac[email]?String(ac[email].role||""):"";
+   if(rl&&!/employer|recruiter|organi/i.test(rl))throw new Error("This email belongs to a job seeker account. Log in with your email and password instead.");
+   var t=Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)),function(x){return("0"+x.toString(16)).slice(-2)}).join("");
+   localStorage.setItem("rsg-token",t);localStorage.setItem("rsg-name",me.name||email);localStorage.setItem("rsg-email",email);localStorage.setItem("rsg-last",String(Date.now()));
+   rsgGoDashboard("employer");authUi();
+  }catch(x){er.textContent=x.message||"Could not sign in."}
+ });
+})();
+(function(){
+ var f=document.getElementById("af");if(!f)return;
+ var n=document.createElement("div");n.className="note";n.id="ato";f.insertBefore(n,f.firstChild);
+ document.getElementById("joblist").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b||!b.dataset.a)return;
+  var j=allJobs().filter(function(x){return x.id===b.dataset.a})[0];
+  if(j)n.textContent="Your application goes directly and only to "+j.o+" ("+j.ty+"), the organization that posted “"+j.t+"”. No other employer can see it.";
+ });
+})();
+(function(){
+ var editJ=null,pf=document.getElementById("pf"),sub=pf.querySelector("button[type=submit]"),ap=document.getElementById("apph"),perr=document.getElementById("perr");
+ var box=document.createElement("div");box.id="myjobs";ap.parentNode.insertBefore(box,ap);
+ var cancel=document.createElement("button");cancel.type="button";cancel.className="btn alt";cancel.textContent="Cancel editing";cancel.hidden=true;cancel.style.marginInlineStart="8px";sub.parentNode.insertBefore(cancel,sub.nextSibling);
+ function live(){return !!(DB&&UID&&!SRV&&!SB)}
+ function renderMine(){
+  if(!live()){box.innerHTML="";return}
+  var m=cloudJobs.filter(function(j){return j.u===UID}),S={open:"Open",upcoming:"Not open yet",closed:"Closed (hidden from Find jobs)"};
+  box.innerHTML='<h3 style="margin-top:32px">Your jobs</h3>'+(m.length?m.map(function(j){
+   return '<div class="card" style="margin-bottom:12px"><h3>'+esc(j.t)+'</h3><p style="color:var(--mu);margin-bottom:8px">'+esc(j.c)+' \u00b7 '+esc(j.k)+' \u00b7 '+S[jst(j)]+(j.x?' \u00b7 closes '+esc(fd(j.x)):'')+'</p><div class="row"><button class="btn alt" type="button" data-ej="'+esc(j.id)+'">Edit</button><button class="btn alt" type="button" data-r="'+esc(j.id)+'">Delete</button></div></div>';
+  }).join(""):"<p>You have not posted a job yet.</p>");
+ }
+ function endEdit(){editJ=null;sub.textContent="Publish job";cancel.hidden=true}
+ box.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.r){rmJob(b);return}
+  if(!b.dataset.ej)return;
+  var j=cloudJobs.filter(function(x){return x.id===b.dataset.ej&&x.u===UID})[0];if(!j)return;
+  editJ=j;
+  var map={po:"o",pt:"ty",pti:"t",pc:"c",pm:"m",pk:"k",ppt:"pt",ppr:"per",pcu:"cur",pds:"s",pde:"x",pd:"d",pq:"q",psq:"sq"};
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el&&j[map[id]]!==undefined)el.value=j[map[id]]});
+  document.getElementById("pam").value=j.amt||"";document.getElementById("pamx").value=j.amx||"";
+  document.getElementById("pcf").checked=false;payUi();
+  sub.textContent="Save changes";cancel.hidden=false;
+  perr.style.color="var(--em)";perr.textContent="Editing \u201c"+j.t+"\u201d. Change what you need, confirm the box below, then press Save changes.";
+  pf.scrollIntoView({behavior:"smooth"});
+ });
+ cancel.addEventListener("click",function(){endEdit();pf.reset();setDates();payUi();perr.textContent=""});
+ var _s2=submitJob;submitJob=async function(nj,form,er){
+  if(editJ){nj.id=editJ.id;nj.ts=editJ.ts||nj.ts}
+  await _s2(nj,form,er);
+  if(editJ&&er.style.color==="var(--em)"){er.textContent="Changes saved. The updated job is live on Find jobs.";endEdit()}
+ };
+ var _rj=renderJobs;renderJobs=function(){_rj();renderMine()};
+ var _ac2=appCard;appCard=function(a){
+  var h=_ac2(a);if(!live())return h;
+  var i=esc(a.id),x='<div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><strong>Interview</strong>'+(stOf(a.id)==="Interview"?' <span class="badge ok">Selected for interview</span>':'')+'<label for="iv'+i+'">Interview date, time and place or video link</label><input id="iv'+i+'" maxlength="300" placeholder="Example: Tue 3 Dec, 10:00, our Nairobi office"><div class="row" style="margin-top:8px"><button class="btn" type="button" data-iv="'+i+'">Select for interview</button></div></div>';
+  return h.replace(/<\/div>$/,x+"</div>");
+ };
+ document.getElementById("applist").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b||!b.dataset.iv||!live())return;
+  var id=b.dataset.iv,inp=document.getElementById("iv"+id),d=inp.value.trim();
+  if(d.length<5){inp.focus();return}
+  drafts[id]={s:"Interview",n:"You are selected for an interview. "+d};
+  b.disabled=true;b.textContent="Sending\u2026";sendDecision(id);
+ });
+ renderMine();
+})();
+</script>
+</body>
+</html>
